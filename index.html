@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valen Studio — Catálogo</title>
+  <style>
+    :root {
+      --lila-oscuro: #4c1d95;
+      --lila-principal: #7c3aed;
+      --lila-claro: #f3e8ff;
+      --lila-borde: #ddd6fe;
+      --texto: #1e1b4b;
+      --fondo: #faf7ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+    }
+    header {
+      background: linear-gradient(135deg, var(--lila-oscuro), var(--lila-principal));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    .contenedor { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .buscador {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--lila-borde);
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      background: #fff;
+    }
+    .filtros {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filtro-btn {
+      border: 1px solid var(--lila-principal);
+      background: #fff;
+      color: var(--lila-principal);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filtro-btn.activo, .filtro-btn:hover {
+      background: var(--lila-principal);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--lila-borde);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--lila-claro);
+      color: var(--lila-oscuro);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h3 { margin: 4px 0; font-size: 1.05rem; }
+    .precio { font-size: 1.15rem; font-weight: 700; color: var(--lila-oscuro); margin: 8px 0 12px; }
+    .btn {
+      width: 100%;
+      border: none;
+      background: var(--lila-principal);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .carrito {
+      margin-top: 24px;
+      background: #fff;
+      border: 2px solid var(--lila-principal);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .carrito h2 { margin-top: 0; color: var(--lila-oscuro); font-size: 1.2rem; }
+    .btn-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Valen Studio</h1>
+    <p>Forros y accesorios — Arma tu pedido y envíalo por WhatsApp</p>
+  </header>
+
+  <main class="contenedor">
+    <input id="buscador" class="buscador" type="text" placeholder="Buscar modelo o forro..." oninput="renderProductos()" />
+
+    <div class="filtros" id="filtros">
+      <button class="filtro-btn activo" onclick="cambiarCategoria('Todos', this)">Todos</button>
+      <button class="filtro-btn" onclick="cambiarCategoria('iPhone 13/14', this)">iPhone 13/14</button>
+      <button class="filtro-btn" onclick="cambiarCategoria('iPhone 15', this)">iPhone 15</button>
+      <button class="filtro-btn" onclick="cambiarCategoria('iPhone 16', this)">iPhone 16</button>
+    </div>
+
+    <section class="grid" id="catalogo"></section>
+
+    <section class="carrito">
+      <h2>Tu pedido (<span id="cantidad-carrito">0</span>)</h2>
+      <ul id="lista-carrito" style="padding-left: 18px; margin: 8px 0;"></ul>
+      <p><strong>Total estimado: $<span id="total-carrito">0.00</span></strong></p>
+      <a id="btn-whatsapp" class="btn-wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    </section>
+  </main>
+
+  <script>
+    const TELEFONO_WHATSAPP = "584120801073";
+
+    const productos = [
+      { id: 1, nombre: "Forro MagSafe Lila", categoria: "iPhone 15", precio: 8.00 },
+      { id: 2, nombre: "Forro Silicón Suave", categoria: "iPhone 13/14", precio: 8.00 },
+      { id: 3, nombre: "Forro Antigolpes Transparente", categoria: "iPhone 16", precio: 9.00 }
+    ];
+
+    let categoriaActiva = "Todos";
+    let carrito = [];
+
+    function cambiarCategoria(cat, btn) {
+      categoriaActiva = cat;
+      document.querySelectorAll(".filtro-btn").forEach(b => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      renderProductos();
+    }
+
+    function renderProductos() {
+      const texto = document.getElementById("buscador").value.toLowerCase().trim();
+      const cont = document.getElementById("catalogo");
+      const filtrados = productos.filter(p => {
+        const coincideCat = categoriaActiva === "Todos" || p.categoria === categoriaActiva;
+        const coincideTexto = p.nombre.toLowerCase().includes(texto) || p.categoria.toLowerCase().includes(texto);
+        return coincideCat && coincideTexto;
+      });
+
+      cont.innerHTML = filtrados.map(p => `
+        <article class="card">
+          <div>
+            <span class="tag">${p.categoria}</span>
+            <h3>${p.nombre}</h3>
+          </div>
+          <div>
+            <div class="precio">$${p.precio.toFixed(2)}</div>
+            <button class="btn" onclick="agregarAlCarrito(${p.id})">Agregar</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function agregarAlCarrito(id) {
+      const prod = productos.find(p => p.id === id);
+      if (!prod) return;
+      carrito.push(prod);
+      renderCarrito();
+    }
+
+    function renderCarrito() {
+      const lista = document.getElementById("lista-carrito");
+      const cant = document.getElementById("cantidad-carrito");
+      const totalEl = document.getElementById("total-carrito");
+      const btnWa = document.getElementById("btn-whatsapp");
+
+      cant.textContent = carrito.length;
+      const total = carrito.reduce((acc, item) => acc + item.precio, 0);
+      totalEl.textContent = total.toFixed(2);
+
+      if (carrito.length === 0) {
+        lista.innerHTML = "<li>Aún no has agregado productos.</li>";
+        btnWa.href = "#";
+        return;
+      }
+
+      lista.innerHTML = carrito.map(item => `<li>${item.nombre} (${item.categoria}) — $${item.precio.toFixed(2)}</li>`).join("");
+
+      const detalle = carrito.map(item => `- ${item.nombre} (${item.categoria}): $${item.precio.toFixed(2)}`).join("%0A");
+      const mensaje = `Hola Valen Studio, quiero hacer este pedido:%0A${detalle}%0ATotal: $${total.toFixed(2)}`;
+      btnWa.href = `https://wa.me/${TELEFONO_WHATSAPP}?text=${mensaje}`;
+    }
+
+    renderProductos();
+    renderCarrito();
+  </script>
+</body>
+</html>
