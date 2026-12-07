@@ -68,7 +68,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
     <div class="brand">Valen Studio</div>
     <div style="display:flex;gap:8px">
       <button class="btn-s" type="button" onclick="ir()">Catálogo</button>
-      <button class="btn-s" type="button" onclick="abrirCart()">Carrito (<span id="top-c">0</span>)</button>
+      <button class="btn-s" type="button" onclick="abrirCart()">🛒 <span id="top-c">0</span></button>
     </div>
   </div>
   <input id="bus" class="bus" type="search" placeholder="Buscar modelo o color...">
@@ -78,7 +78,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
   <div class="hero-box">
     <span style="font-size:.72rem;font-weight:800;opacity:.9">CATÁLOGO ONLINE</span>
     <h1>Lo último en <i>forros y cables</i></h1>
-    <p style="font-size:.9rem;opacity:.95">Arma tu pedido sin límites y envíalo directo por WhatsApp.</p>
+    <p style="font-size:.9rem;opacity:.95">Arma tu pedido y envíalo directo por WhatsApp.</p>
     <div class="hero-btns">
       <button class="b-w" type="button" onclick="ir()">Explorar catálogo ↓</button>
       <button class="b-o" type="button" onclick="wa()">Escríbenos</button>
@@ -115,7 +115,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
         <span id="q-val">1</span>
         <button class="btn-s" type="button" onclick="chgQ(1)">+</button>
       </div>
-      <button class="btn-p" type="button" onclick="addSel()">Agregar al carrito</button>
+      <button class="btn-p" type="button" onclick="addSel()">🛒 Agregar</button>
     </div>
     <div class="col" id="p-est"></div>
   </div>
@@ -123,7 +123,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <div class="modal" id="mc">
   <div class="box">
-    <div class="row"><strong>Tu carrito</strong><button class="btn-s" type="button" onclick="cerrar('mc')">✕</button></div>
+    <div class="row"><strong>🛒 Tu pedido</strong><button class="btn-s" type="button" onclick="cerrar('mc')">✕</button></div>
     <div id="c-list" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="row"><span id="c-cnt">0 artículos</span><strong id="c-tot">$0.00</strong></div>
     <div class="row">
@@ -139,7 +139,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
     <div>Total: <strong id="b-tot">$0.00</strong></div>
   </div>
   <div style="display:flex;gap:8px">
-    <button class="btn-s" type="button" onclick="abrirCart()">Carrito</button>
+    <button class="btn-s" type="button" onclick="abrirCart()">🛒 <span id="bar-c">0</span></button>
     <button class="btn-w" type="button" onclick="wa()">WhatsApp</button>
   </div>
 </div>
@@ -211,7 +211,7 @@ function render(){
 
 function abrirProd(id){
   const x=P.find(i=>i.id===id); if(!x)return;
-  pid=id; qty=1; q-val; document.getElementById("q-val").textContent="1";
+  pid=id; qty=1; document.getElementById("q-val").textContent="1";
   document.getElementById("p-cat").textContent=x.categoria;
   document.getElementById("p-mod").textContent=x.modelo;
   document.getElementById("p-col").textContent="Color: "+x.color;
@@ -252,12 +252,13 @@ function actAll(){
   document.getElementById("c-cnt").textContent=`${cnt} artículo${cnt===1?"":"s"}`;
   document.getElementById("c-tot").textContent="$"+tot.toFixed(2);
   document.getElementById("top-c").textContent=cnt;
+  document.getElementById("bar-c").textContent=cnt;
   actEst();
   document.getElementById("c-list").innerHTML=items.length?items.map(e=>`
     <div class="citem">
       <div class="row"><div><strong>${e.producto.modelo}</strong> <span class="col">(${e.producto.color})</span></div><button class="btn-s" type="button" onclick="chgC(${e.producto.id},-${e.cantidad})">Quitar</button></div>
       <div class="row"><div class="qty"><button class="btn-s" type="button" onclick="chgC(${e.producto.id},-1)">−</button><span>${e.cantidad}</span><button class="btn-s" type="button" onclick="chgC(${e.producto.id},1)">+</button></div><strong>$${(e.cantidad*e.producto.precio).toFixed(2)}</strong></div>
-    </div>`).join(""):`<div class="col" style="text-align:center;padding:14px">Tu carrito está vacío.</div>`;
+    </div>`).join(""):`<div class="col" style="text-align:center;padding:14px">Tu pedido está vacío.</div>`;
 }
 
 function abrirCart(){actAll();mc.classList.add("open")}
