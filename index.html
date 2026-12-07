@@ -5,473 +5,231 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Valen Studio — Catálogo</title>
   <style>
-    :root {
-      --lila-oscuro: #4c1d95;
-      --lila-principal: #7c3aed;
-      --lila-claro: #f3e8ff;
-      --lila-borde: #ddd6fe;
-      --texto: #1e1b4b;
-      --fondo: #faf7ff;
+    :root { --oscuro:#4c1d95; --lila:#7c3aed; --claro:#f3e8ff; --borde:#ddd6fe; --texto:#1e1b4b; --fondo:#faf7ff; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,sans-serif; }
+    body { background:var(--fondo); color:var(--texto); padding-bottom:92px; }
+    header { background:linear-gradient(135deg,var(--oscuro),var(--lila)); color:#fff; padding:18px 14px; text-align:center; }
+    .controles { max-width:960px; margin:14px auto 0; padding:0 12px; display:flex; flex-direction:column; gap:8px; }
+    .buscador { width:100%; padding:10px 12px; border:1.5px solid var(--borde); border-radius:10px; background:#fff; }
+    .filtros { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; }
+    .filtro-btn { border:1.5px solid var(--borde); background:#fff; color:var(--oscuro); padding:6px 12px; border-radius:999px; font-weight:700; white-space:nowrap; }
+    .filtro-btn.activo { background:var(--lila); border-color:var(--lila); color:#fff; }
+    .catalogo { max-width:960px; margin:14px auto; padding:0 12px; display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; }
+    .tarjeta { background:#fff; border:1.5px solid var(--borde); border-radius:12px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+    .cat { display:inline-block; background:var(--claro); color:var(--oscuro); font-size:.7rem; font-weight:700; padding:3px 7px; border-radius:7px; margin-bottom:4px; }
+    .mod { font-weight:700; font-size:.95rem; }
+    .col { font-size:.84rem; color:#4b5563; }
+    .pie { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .precio { font-weight:800; color:var(--oscuro); }
+    .btn { background:var(--lila); color:#fff; border:none; border-radius:8px; padding:7px 10px; font-weight:700; font-size:.82rem; }
+    .modal { position:fixed; inset:0; background:rgba(30,27,75,.55); display:none; align-items:flex-end; justify-content:center; z-index:40; }
+    .modal.abierto { display:flex; }
+    .caja { width:100%; max-width:500px; max-height:90vh; overflow-y:auto; background:#fff; border-top-left-radius:18px; border-top-right-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .fila { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .qty-box { display:flex; align-items:center; gap:10px; border:1.5px solid var(--borde); border-radius:10px; padding:4px 8px; }
+    .barra { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:2px solid var(--borde); padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; z-index:20; }
+    .wa { background:#16a34a; color:#fff; border:none; border-radius:10px; padding:10px 12px; font-weight:700; }
+    .sec { background:var(--claro); color:var(--oscuro); border:1px solid var(--borde); border-radius:10px; padding:10px 12px; font-weight:700; }
+    .item-c { background:var(--fondo); border:1px solid var(--borde); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Valen Studio</h1>
+    <p>Catálogo disponible</p>
+  </header>
+
+  <section class="controles">
+    <input id="buscador" class="buscador" type="search" placeholder="Buscar modelo o color..." />
+    <div class="filtros" id="filtros">
+      <button class="filtro-btn activo" data-cat="Todos">Todos</button>
+      <button class="filtro-btn" data-cat="Forro MagSafe">Forro MagSafe</button>
+      <button class="filtro-btn" data-cat="Forro MagSafe Delgado">MagSafe Delgado</button>
+      <button class="filtro-btn" data-cat="Silicone Case">Silicone Case</button>
+      <button class="filtro-btn" data-cat="Cables">Cables</button>
+    </div>
+  </section>
+
+  <main class="catalogo" id="catalogo"></main>
+
+  <div class="modal" id="modal-prod">
+    <div class="caja">
+      <div class="fila">
+        <span class="cat" id="m-cat"></span>
+        <button class="sec" id="cerrar-prod" type="button">✕</button>
+      </div>
+      <h2 id="m-mod"></h2>
+      <p class="col" id="m-col"></p>
+      <p class="precio" id="m-pre"></p>
+      <div class="fila">
+        <div class="qty-box">
+          <button class="sec" id="qty-menos" type="button">−</button>
+          <span id="qty-val">1</span>
+          <button class="sec" id="qty-mas" type="button">+</button>
+        </div>
+        <button class="btn" id="m-add" type="button" style="flex:1;padding:11px;">Agregar al carrito</button>
+      </div>
+      <div class="col" id="m-estado"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-cart">
+    <div class="caja">
+      <div class="fila">
+        <strong>Tu carrito</strong>
+        <button class="sec" id="cerrar-cart" type="button">✕</button>
+      </div>
+      <div id="cart-lista" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="fila"><span id="cart-cant">0 artículos</span><strong id="cart-tot">$0.00</strong></div>
+      <div class="fila">
+        <button class="sec" id="cart-vaciar" type="button">Vaciar</button>
+        <button class="wa" id="cart-wa" type="button" style="flex:1;">Pedir por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra">
+    <div id="abrir-cart" style="cursor:pointer;">
+      <div id="b-cant">0 artículos seleccionados</div>
+      <div>Total: <strong id="b-tot">$0.00</strong></div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="sec" id="btn-cart" type="button">Carrito</button>
+      <button class="wa" id="btn-wa" type="button">WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WA = "584120801073";
+    const productos = [
+      {id:1,categoria:"Forro MagSafe",modelo:"iPhone 13/14",color:"Rojo",precio:8},
+      {id:2,categoria:"Forro MagSafe",modelo:"iPhone 13 Pro Max",color:"Azul Celeste",precio:8},
+      {id:3,categoria:"Forro MagSafe",modelo:"iPhone 14 Pro Max",color:"Negro",precio:8},
+      {id:4,categoria:"Forro MagSafe",modelo:"iPhone 13",color:"Natural Titanium",precio:8},
+      {id:5,categoria:"Forro MagSafe",modelo:"iPhone 15",color:"Sand Pink",precio:8},
+      {id:6,categoria:"Forro MagSafe",modelo:"iPhone 15 Pro Max",color:"Rojo",precio:8},
+      {id:7,categoria:"Forro MagSafe",modelo:"iPhone 15 Pro Max",color:"Blanco",precio:8},
+      {id:8,categoria:"Forro MagSafe",modelo:"iPhone 16",color:"Blanco",precio:8},
+      {id:9,categoria:"Forro MagSafe Delgado",modelo:"iPhone 13/14",color:"Negro",precio:8},
+      {id:10,categoria:"Forro MagSafe Delgado",modelo:"iPhone 13/14",color:"Blanco",precio:8},
+      {id:11,categoria:"Forro MagSafe Delgado",modelo:"iPhone 13 Pro Max",color:"Navy Blue",precio:8},
+      {id:12,categoria:"Forro MagSafe Delgado",modelo:"iPhone 14 Pro Max",color:"Navy Blue",precio:8},
+      {id:13,categoria:"Forro MagSafe Delgado",modelo:"iPhone 14 Pro Max",color:"Blanco",precio:8},
+      {id:14,categoria:"Forro MagSafe Delgado",modelo:"iPhone 15",color:"Negro",precio:8},
+      {id:15,categoria:"Forro MagSafe Delgado",modelo:"iPhone 15",color:"Naranja",precio:8},
+      {id:16,categoria:"Forro MagSafe Delgado",modelo:"iPhone 15 Pro Max",color:"Naranja",precio:8},
+      {id:17,categoria:"Forro MagSafe Delgado",modelo:"iPhone 15 Pro Max",color:"Negro",precio:8},
+      {id:18,categoria:"Forro MagSafe Delgado",modelo:"iPhone 16 Pro Max",color:"Blanco",precio:8},
+      {id:19,categoria:"Silicone Case",modelo:"iPhone 14 Pro Max",color:"Navy Blue",precio:6},
+      {id:20,categoria:"Silicone Case",modelo:"iPhone 14 Pro Max",color:"Verde Manzana",precio:6},
+      {id:21,categoria:"Silicone Case",modelo:"iPhone 15",color:"Naranja",precio:6},
+      {id:22,categoria:"Silicone Case",modelo:"iPhone 15 Pro Max",color:"Fucsia",precio:6},
+      {id:23,categoria:"Silicone Case",modelo:"iPhone 15 Pro Max",color:"Naranja",precio:6},
+      {id:24,categoria:"Silicone Case",modelo:"iPhone 16",color:"Rojo Vino",precio:6},
+      {id:25,categoria:"Silicone Case",modelo:"iPhone 16 Pro Max",color:"Negro",precio:6},
+      {id:26,categoria:"Silicone Case",modelo:"iPhone 17 Pro Max",color:"Azul Oscuro",precio:6},
+      {id:27,categoria:"Silicone Case",modelo:"iPhone 17 Pro Max",color:"Negro",precio:6},
+      {id:28,categoria:"Silicone Case",modelo:"iPhone 17 Pro Max",color:"Beige",precio:6},
+      {id:29,categoria:"Cables",modelo:"Cable USB C - Lightning",color:"Estándar",precio:5},
+      {id:30,categoria:"Cables",modelo:"Cable USB C - USB C",color:"Estándar",precio:6}
+    ];
+
+    let catActiva = "Todos", q = "", prodId = null, qty = 1;
+    const cart = {};
+
+    const catEl = document.getElementById("catalogo");
+    const busEl = document.getElementById("buscador");
+    const filEl = document.getElementById("filtros");
+    const mProd = document.getElementById("modal-prod");
+    const mCart = document.getElementById("modal-cart");
+
+    function render() {
+      const lista = productos.filter(p => (catActiva === "Todos" || p.categoria === catActiva) &&
+        (!q || `${p.modelo} ${p.color} ${p.categoria}`.toLowerCase().includes(q)));
+      catEl.innerHTML = lista.map(p => `
+        <article class="tarjeta" onclick="abrirProd(${p.id})">
+          <div><span class="cat">${p.categoria}</span><div class="mod">${p.modelo}</div><div class="col">${p.color}</div></div>
+          <div class="pie"><span class="precio">$${p.precio}</span><button class="btn" type="button" onclick="event.stopPropagation();addCart(${p.id},1)">Agregar</button></div>
+        </article>
+      `).join("");
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    function abrirProd(id) {
+      const p = productos.find(x => x.id === id);
+      if (!p) return;
+      prodId = id; qty = 1;
+      document.getElementById("qty-val").textContent = "1";
+      document.getElementById("m-cat").textContent = p.categoria;
+      document.getElementById("m-mod").textContent = p.modelo;
+      document.getElementById("m-col").textContent = "Color: " + p.color;
+      document.getElementById("m-pre").textContent = "$" + p.precio.toFixed(2);
+      actEstadoProd();
+      mProd.classList.add("abierto");
     }
 
-    body {
-      background: var(--fondo);
-      color: var(--texto);
-      padding-bottom: 96px;
+    function actEstadoProd() {
+      if (prodId === null) return;
+      const c = cart[prodId] ? cart[prodId].cantidad : 0;
+      document.getElementById("m-estado").textContent = c ? `Seleccionados de este artículo: ${c}` : "";
     }
 
-    header {
-      background: linear-gradient(135deg, var(--lila-oscuro), var(--lila-principal));
-      color: #ffffff;
-      padding: 20px 16px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(76, 29, 149, 0.18);
+    function addCart(id, cant) {
+      const p = productos.find(x => x.id === id);
+      if (!p) return;
+      cart[id] = { producto: p, cantidad: (cart[id] ? cart[id].cantidad : 0) + cant };
+      actBarra(); actEstadoProd(); renderCart();
     }
 
-    header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+    function cambiarCant(id, d) {
+      if (!cart[id]) return;
+      const n = cart[id].cantidad + d;
+      if (n <= 0) delete cart[id]; else cart[id].cantidad = n;
+      actBarra(); actEstadoProd(); renderCart();
     }
 
-    header p {
-      font-size: 0.9rem;
-      opacity: 0.92;
-      margin-top: 4px;
+    function actBarra() {
+      const items = Object.values(cart);
+      const totCant = items.reduce((a, b) => a + b.cantidad, 0);
+      const totMonto = items.reduce((a, b) => a + b.cantidad * b.producto.precio, 0);
+      document.getElementById("b-cant").textContent = `${totCant} artículo${totCant === 1 ? "" : "s"} seleccionado${totCant === 1 ? "" : "s"}`;
+      document.getElementById("b-tot").textContent = "$" + totMonto.toFixed(2);
+      document.getElementById("cart-cant").textContent = `${totCant} artículo${totCant === 1 ? "" : "s"}`;
+      document.getElementById("cart-tot").textContent = "$" + totMonto.toFixed(2);
     }
 
-    .controles {
-      max-width: 960px;
-      margin: 16px auto 0;
-      padding: 0 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    function renderCart() {
+      const items = Object.values(cart);
+      document.getElementById("cart-lista").innerHTML = items.length ? items.map(e => `
+        <div class="item-c">
+          <div class="fila"><div><strong>${e.producto.modelo}</strong> <span class="col">(${e.producto.color})</span></div><button class="sec" type="button" onclick="cambiarCant(${e.producto.id},-${e.cantidad})">Quitar</button></div>
+          <div class="fila"><div class="qty-box"><button class="sec" type="button" onclick="cambiarCant(${e.producto.id},-1)">−</button><span>${e.cantidad}</span><button class="sec" type="button" onclick="cambiarCant(${e.producto.id},1)">+</button></div><strong>$${(e.cantidad*e.producto.precio).toFixed(2)}</strong></div>
+        </div>
+      `).join("") : `<div class="col" style="text-align:center;padding:16px;">Tu carrito está vacío.</div>`;
     }
 
-    .buscador {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--lila-borde);
-      border-radius: 12px;
-      background: #ffffff;
-      color: var(--texto);
-      font-size: 0.95rem;
-      outline: none;
+    function enviarWA() {
+      const items = Object.values(cart);
+      if (!items.length) return alert("Agrega algún artículo primero.");
+      const lineas = items.map(e => `• ${e.cantidad}x ${e.producto.categoria} - ${e.producto.modelo} (${e.producto.color}) = $${(e.cantidad*e.producto.precio).toFixed(2)}`);
+      const total = items.reduce((a, b) => a + b.cantidad * b.producto.precio, 0);
+      const txt = `Hola Valen Studio, quiero hacer este pedido:\n\n${lineas.join("\n")}\n\nTotal: $${total.toFixed(2)}`;
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, "_blank");
     }
 
-    .buscador:focus {
-      border-color: var(--lila-principal);
-    }
+    document.getElementById("qty-menos").onclick = () => { if (qty > 1) { qty--; document.getElementById("qty-val").textContent = qty; } };
+    document.getElementById("qty-mas").onclick = () => { qty++; document.getElementById("qty-val").textContent = qty; };
+    document.getElementById("m-add").onclick = () => { if (prodId !== null) { addCart(prodId, qty); qty = 1; document.getElementById("qty-val").textContent = "1"; } };
+    document.getElementById("cerrar-prod").onclick = () => mProd.classList.remove("abierto");
+    document.getElementById("cerrar-cart").onclick = () => mCart.classList.remove("abierto");
+    document.getElementById("btn-cart").onclick = () => { renderCart(); mCart.classList.add("abierto"); };
+    document.getElementById("abrir-cart").onclick = () => { renderCart(); mCart.classList.add("abierto"); };
+    document.getElementById("cart-vaciar").onclick = () => { Object.keys(cart).forEach(k => delete cart[k]); actBarra(); actEstadoProd(); renderCart(); };
+    document.getElementById("btn-wa").onclick = enviarWA;
+    document.getElementById("cart-wa").onclick = enviarWA;
+    filEl.onclick = e => { const b = e.target.closest(".filtro-btn"); if (!b) return; filEl.querySelectorAll(".filtro-btn").forEach(x => x.classList.remove("activo")); b.classList.add("activo"); catActiva = b.dataset.cat; render(); };
+    busEl.oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
 
-    .filtros {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .filtro-btn {
-      border: 1.5px solid var(--lila-borde);
-      background: #ffffff;
-      color: var(--lila-oscuro);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filtro-btn.activo {
-      background: var(--lila-principal);
-      border-color: var(--lila-principal);
-      color: #ffffff;
-    }
-
-    .catalogo {
-      max-width: 960px;
-      margin: 16px auto;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 12px;
-    }
-
-    .tarjeta {
-      background: #ffffff;
-      border: 1.5px solid var(--lila-borde);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
-      cursor: pointer;
-    }
-
-    .etiqueta-cat {
-      display: inline-block;
-      background: var(--lila-claro);
-      color: var(--lila-oscuro);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .modelo {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
-    .color {
-      font-size: 0.86rem;
-      color: #4b5563;
-      margin-top: 2px;
-    }
-
-    .pie-tarjeta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .precio {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--lila-oscuro);
-    }
-
-    .btn-agregar {
-      background: var(--lila-principal);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-agregar:active {
-      background: var(--lila-oscuro);
-    }
-
-    .modal-fondo {
-      position: fixed;
-      inset: 0;
-      background: rgba(30, 27, 75, 0.58);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 40;
-    }
-
-    .modal-fondo.abierto {
-      display: flex;
-    }
-
-    .modal-caja {
-      width: 100%;
-      max-width: 520px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: #ffffff;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      padding: 16px 18px 26px;
-      box-shadow: 0 -10px 30px rgba(76, 29, 149, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-superior {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-encabezado-titulo {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--lila-oscuro);
-    }
-
-    .btn-cerrar {
-      background: var(--lila-claro);
-      color: var(--lila-oscuro);
-      border: none;
-      border-radius: 999px;
-      width: 34px;
-      height: 34px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .modal-foto {
-      width: 100%;
-      height: 220px;
-      border-radius: 14px;
-      background: var(--lila-claro);
-      border: 1.5px dashed var(--lila-borde);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      color: var(--lila-oscuro);
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: center;
-      padding: 12px;
-    }
-
-    .modal-foto img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .modal-titulo {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--texto);
-      line-height: 1.25;
-    }
-
-    .modal-color {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--lila-oscuro);
-      margin-top: 4px;
-    }
-
-    .modal-precio {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--lila-oscuro);
-    }
-
-    .modal-descripcion {
-      font-size: 0.92rem;
-      line-height: 1.45;
-      color: #374151;
-      background: var(--fondo);
-      border: 1px solid var(--lila-borde);
-      border-radius: 12px;
-      padding: 11px 12px;
-    }
-
-    .modal-compra-fila {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .selector-cantidad {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid var(--lila-borde);
-      border-radius: 12px;
-      background: #ffffff;
-      min-width: 116px;
-      height: 44px;
-      padding: 0 6px;
-    }
-
-    .selector-cantidad.pequeno {
-      min-width: 96px;
-      height: 34px;
-      border-radius: 10px;
-      padding: 0 4px;
-    }
-
-    .btn-qty {
-      width: 32px;
-      height: 32px;
-      border: none;
-      background: transparent;
-      color: var(--texto);
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .selector-cantidad.pequeno .btn-qty {
-      width: 26px;
-      height: 26px;
-      font-size: 1rem;
-    }
-
-    .btn-qty:active {
-      background: var(--lila-claro);
-    }
-
-    .valor-qty {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--texto);
-      min-width: 24px;
-      text-align: center;
-    }
-
-    .selector-cantidad.pequeno .valor-qty {
-      font-size: 0.88rem;
-      min-width: 20px;
-    }
-
-    .btn-agregar-carrito {
-      flex: 1;
-      height: 44px;
-      background: var(--lila-principal);
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-agregar-carrito:active {
-      background: var(--lila-oscuro);
-    }
-
-    .estado-agregado {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #15803d;
-      min-height: 18px;
-    }
-
-    .lista-carrito {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 50vh;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .carrito-vacio {
-      text-align: center;
-      padding: 28px 14px;
-      background: var(--fondo);
-      border: 1.5px dashed var(--lila-borde);
-      border-radius: 14px;
-      color: #4b5563;
-      font-size: 0.92rem;
-    }
-
-    .item-carrito {
-      background: var(--fondo);
-      border: 1.5px solid var(--lila-borde);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .item-carrito-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .item-carrito-titulo {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--texto);
-    }
-
-    .item-carrito-sub {
-      font-size: 0.82rem;
-      color: #4b5563;
-      margin-top: 2px;
-    }
-
-    .btn-quitar {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .item-carrito-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .item-subtotal {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--lila-oscuro);
-    }
-
-    .carrito-resumen-caja {
-      background: var(--lila-claro);
-      border: 1.5px solid var(--lila-borde);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.95rem;
-    }
-
-    .carrito-resumen-caja strong {
-      font-size: 1.15rem;
-      color: var(--lila-oscuro);
-    }
-
-    .carrito-acciones-modal {
-      display: flex;
-      gap: 10px;
-    }
-
-    .carrito-acciones-modal .btn-limpiar {
-      padding: 12px 14px;
-      font-size: 0.88rem;
-    }
-
-    .carrito-acciones-modal .btn-whatsapp {
-      flex: 1;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-    }
-
-    .barra-carrito {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 2px solid var(--
+    render(); actBarra(); renderCart();
+  </script>
+</body>
+</html>
