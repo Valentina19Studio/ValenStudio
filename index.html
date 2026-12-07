@@ -260,7 +260,7 @@
 
   <script>
     // Si necesitas cambiar el número de WhatsApp más adelante, edítalo aquí (solo dígitos con código de país):
-    const NUMERO_WHATSAPP = "584120801073";
+    const NUMERO_WHATSAPP = "584120000000";
 
     const productos = [
       { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8 },
@@ -291,4 +291,116 @@
       { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6 },
       { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6 },
       { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6 },
-      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color:
+      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6 },
+      { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6 },
+
+      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5 },
+      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6 }
+    ];
+
+    let categoriaActiva = "Todos";
+    let textoBusqueda = "";
+    const carrito = {};
+
+    const catalogoEl = document.getElementById("catalogo");
+    const buscadorEl = document.getElementById("buscador");
+    const filtrosEl = document.getElementById("filtros");
+    const cantidadEl = document.getElementById("cantidad-carrito");
+    const totalEl = document.getElementById("total-carrito");
+    const btnLimpiar = document.getElementById("btn-limpiar");
+    const btnWhatsapp = document.getElementById("btn-whatsapp");
+
+    function renderCatalogo() {
+      const filtrados = productos.filter((item) => {
+        const coincideCat = categoriaActiva === "Todos" || item.categoria === categoriaActiva;
+        const busca = textoBusqueda.trim().toLowerCase();
+        const coincideTexto =
+          !busca ||
+          item.modelo.toLowerCase().includes(busca) ||
+          item.color.toLowerCase().includes(busca) ||
+          item.categoria.toLowerCase().includes(busca);
+        return coincideCat && coincideTexto;
+      });
+
+      catalogoEl.innerHTML = filtrados
+        .map(
+          (item) => `
+          <article class="tarjeta">
+            <div>
+              <span class="etiqueta-cat">${item.categoria}</span>
+              <div class="modelo">${item.modelo}</div>
+              <div class="color">Color: ${item.color}</div>
+            </div>
+            <div class="pie-tarjeta">
+              <span class="precio">$${item.precio}</span>
+              <button class="btn-agregar" type="button" onclick="agregarProducto(${item.id})">Agregar</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function agregarProducto(id) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+      const actual = carrito[id] ? carrito[id].cantidad : 0;
+      carrito[id] = { producto, cantidad: actual + 1 };
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const items = Object.values(carrito);
+      const totalArticulos = items.reduce((acc, entry) => acc + entry.cantidad, 0);
+      const montoTotal = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
+
+      cantidadEl.textContent =
+        totalArticulos === 1 ? "1 artículo seleccionado" : `${totalArticulos} artículos seleccionados`;
+      totalEl.textContent = `$${montoTotal.toFixed(2)}`;
+    }
+
+    btnLimpiar.addEventListener("click", () => {
+      Object.keys(carrito).forEach((k) => delete carrito[k]);
+      actualizarCarrito();
+    });
+
+    btnWhatsapp.addEventListener("click", () => {
+      const items = Object.values(carrito);
+      if (!items.length) {
+        alert("Agrega al menos un producto antes de enviar el pedido por WhatsApp.");
+        return;
+      }
+
+      const lineas = items.map(
+        (entry) =>
+          `• ${entry.cantidad}x ${entry.producto.categoria} — ${entry.producto.modelo} (${entry.producto.color}) = $${(
+            entry.cantidad * entry.producto.precio
+          ).toFixed(2)}`
+      );
+      const total = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
+      const mensaje = `Hola Valen Studio, quiero hacer el siguiente pedido:\n\n${lineas.join(
+        "\n"
+      )}\n\nTotal: $${total.toFixed(2)}`;
+      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+
+    filtrosEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filtro-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      categoriaActiva = btn.dataset.cat;
+      renderCatalogo();
+    });
+
+    buscadorEl.addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderCatalogo();
+    });
+
+    renderCatalogo();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
