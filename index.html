@@ -115,6 +115,7 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
+      cursor: pointer;
     }
 
     .etiqueta-cat {
@@ -167,6 +168,95 @@
 
     .btn-agregar:active {
       background: var(--lila-oscuro);
+    }
+
+    /* Ventana emergente del artículo */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 75, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .modal-fondo.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border: 2px solid var(--lila-borde);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(76, 29, 149, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-superior {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-cerrar {
+      background: var(--lila-claro);
+      color: var(--lila-oscuro);
+      border: none;
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-foto {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      background: var(--lila-claro);
+      border: 1.5px dashed var(--lila-borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--lila-oscuro);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .modal-foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-titulo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--texto);
+    }
+
+    .modal-detalle {
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .modal-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
     }
 
     .barra-carrito {
@@ -247,6 +337,24 @@
 
   <main class="catalogo" id="catalogo"></main>
 
+  <div class="modal-fondo" id="modal-producto" aria-hidden="true">
+    <div class="modal-caja" role="dialog" aria-modal="true">
+      <div class="modal-superior">
+        <span class="etiqueta-cat" id="modal-cat">Categoría</span>
+        <button class="btn-cerrar" id="btn-cerrar-modal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-foto" id="modal-foto">Foto disponible próximamente</div>
+      <div>
+        <div class="modal-titulo" id="modal-titulo">Modelo</div>
+        <div class="modal-detalle" id="modal-color">Color: —</div>
+      </div>
+      <div class="modal-pie">
+        <span class="precio" id="modal-precio">$0</span>
+        <button class="btn-agregar" id="modal-btn-agregar" type="button">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+
   <div class="barra-carrito">
     <div class="resumen-carrito">
       <div id="cantidad-carrito">0 artículos seleccionados</div>
@@ -263,43 +371,44 @@
     const NUMERO_WHATSAPP = "584120000000";
 
     const productos = [
-      { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8 },
-      { id: 2, categoria: "Forro MagSafe", modelo: "iPhone 13 Pro Max", color: "Azul Celeste", precio: 8 },
-      { id: 3, categoria: "Forro MagSafe", modelo: "iPhone 14 Pro Max", color: "Negro", precio: 8 },
-      { id: 4, categoria: "Forro MagSafe", modelo: "iPhone 13", color: "Natural Titanium", precio: 8 },
-      { id: 5, categoria: "Forro MagSafe", modelo: "iPhone 15", color: "Sand Pink", precio: 8 },
-      { id: 6, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Rojo", precio: 8 },
-      { id: 7, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Blanco", precio: 8 },
-      { id: 8, categoria: "Forro MagSafe", modelo: "iPhone 16", color: "Blanco", precio: 8 },
+      { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8, foto: "" },
+      { id: 2, categoria: "Forro MagSafe", modelo: "iPhone 13 Pro Max", color: "Azul Celeste", precio: 8, foto: "" },
+      { id: 3, categoria: "Forro MagSafe", modelo: "iPhone 14 Pro Max", color: "Negro", precio: 8, foto: "" },
+      { id: 4, categoria: "Forro MagSafe", modelo: "iPhone 13", color: "Natural Titanium", precio: 8, foto: "" },
+      { id: 5, categoria: "Forro MagSafe", modelo: "iPhone 15", color: "Sand Pink", precio: 8, foto: "" },
+      { id: 6, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Rojo", precio: 8, foto: "" },
+      { id: 7, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Blanco", precio: 8, foto: "" },
+      { id: 8, categoria: "Forro MagSafe", modelo: "iPhone 16", color: "Blanco", precio: 8, foto: "" },
 
-      { id: 9, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Negro", precio: 8 },
-      { id: 10, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Blanco", precio: 8 },
-      { id: 11, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13 Pro Max", color: "Navy Blue", precio: 8 },
-      { id: 12, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 8 },
-      { id: 13, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Blanco", precio: 8 },
-      { id: 14, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Negro", precio: 8 },
-      { id: 15, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Naranja", precio: 8 },
-      { id: 16, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 8 },
-      { id: 17, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Negro", precio: 8 },
-      { id: 18, categoria: "Forro MagSafe Delgado", modelo: "iPhone 16 Pro Max", color: "Blanco", precio: 8 },
+      { id: 9, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Negro", precio: 8, foto: "" },
+      { id: 10, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Blanco", precio: 8, foto: "" },
+      { id: 11, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13 Pro Max", color: "Navy Blue", precio: 8, foto: "" },
+      { id: 12, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 8, foto: "" },
+      { id: 13, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Blanco", precio: 8, foto: "" },
+      { id: 14, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Negro", precio: 8, foto: "" },
+      { id: 15, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Naranja", precio: 8, foto: "" },
+      { id: 16, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 8, foto: "" },
+      { id: 17, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Negro", precio: 8, foto: "" },
+      { id: 18, categoria: "Forro MagSafe Delgado", modelo: "iPhone 16 Pro Max", color: "Blanco", precio: 8, foto: "" },
 
-      { id: 19, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 6 },
-      { id: 20, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Verde Manzana", precio: 6 },
-      { id: 21, categoria: "Silicone Case", modelo: "iPhone 15", color: "Naranja", precio: 6 },
-      { id: 22, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Fucsia", precio: 6 },
-      { id: 23, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 6 },
-      { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6 },
-      { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6 },
-      { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6 },
-      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6 },
-      { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6 },
+      { id: 19, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 6, foto: "" },
+      { id: 20, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Verde Manzana", precio: 6, foto: "" },
+      { id: 21, categoria: "Silicone Case", modelo: "iPhone 15", color: "Naranja", precio: 6, foto: "" },
+      { id: 22, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Fucsia", precio: 6, foto: "" },
+      { id: 23, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 6, foto: "" },
+      { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6, foto: "" },
+      { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6, foto: "" },
+      { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6, foto: "" },
+      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6, foto: "" },
+      { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6, foto: "" },
 
-      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5 },
-      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6 }
+      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5, foto: "" },
+      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6, foto: "" }
     ];
 
     let categoriaActiva = "Todos";
     let textoBusqueda = "";
+    let productoAbiertoId = null;
     const carrito = {};
 
     const catalogoEl = document.getElementById("catalogo");
@@ -309,6 +418,15 @@
     const totalEl = document.getElementById("total-carrito");
     const btnLimpiar = document.getElementById("btn-limpiar");
     const btnWhatsapp = document.getElementById("btn-whatsapp");
+
+    const modalEl = document.getElementById("modal-producto");
+    const modalCatEl = document.getElementById("modal-cat");
+    const modalFotoEl = document.getElementById("modal-foto");
+    const modalTituloEl = document.getElementById("modal-titulo");
+    const modalColorEl = document.getElementById("modal-color");
+    const modalPrecioEl = document.getElementById("modal-precio");
+    const modalBtnAgregar = document.getElementById("modal-btn-agregar");
+    const btnCerrarModal = document.getElementById("btn-cerrar-modal");
 
     function renderCatalogo() {
       const filtrados = productos.filter((item) => {
@@ -325,7 +443,7 @@
       catalogoEl.innerHTML = filtrados
         .map(
           (item) => `
-          <article class="tarjeta">
+          <article class="tarjeta" onclick="abrirProducto(${item.id})">
             <div>
               <span class="etiqueta-cat">${item.categoria}</span>
               <div class="modelo">${item.modelo}</div>
@@ -333,12 +451,37 @@
             </div>
             <div class="pie-tarjeta">
               <span class="precio">$${item.precio}</span>
-              <button class="btn-agregar" type="button" onclick="agregarProducto(${item.id})">Agregar</button>
+              <button class="btn-agregar" type="button" onclick="event.stopPropagation(); agregarProducto(${item.id})">Agregar</button>
             </div>
           </article>
         `
         )
         .join("");
+    }
+
+    function abrirProducto(id) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+      productoAbiertoId = id;
+      modalCatEl.textContent = producto.categoria;
+      modalTituloEl.textContent = producto.modelo;
+      modalColorEl.textContent = `Color: ${producto.color}`;
+      modalPrecioEl.textContent = `$${producto.precio}`;
+
+      if (producto.foto) {
+        modalFotoEl.innerHTML = `<img src="${producto.foto}" alt="${producto.modelo} ${producto.color}" />`;
+      } else {
+        modalFotoEl.textContent = "Foto disponible próximamente";
+      }
+
+      modalEl.classList.add("abierto");
+      modalEl.setAttribute("aria-hidden", "false");
+    }
+
+    function cerrarProducto() {
+      productoAbiertoId = null;
+      modalEl.classList.remove("abierto");
+      modalEl.setAttribute("aria-hidden", "true");
     }
 
     function agregarProducto(id) {
@@ -358,6 +501,16 @@
         totalArticulos === 1 ? "1 artículo seleccionado" : `${totalArticulos} artículos seleccionados`;
       totalEl.textContent = `$${montoTotal.toFixed(2)}`;
     }
+
+    btnCerrarModal.addEventListener("click", cerrarProducto);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) cerrarProducto();
+    });
+    modalBtnAgregar.addEventListener("click", () => {
+      if (productoAbiertoId !== null) {
+        agregarProducto(productoAbiertoId);
+      }
+    });
 
     btnLimpiar.addEventListener("click", () => {
       Object.keys(carrito).forEach((k) => delete carrito[k]);
