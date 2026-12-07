@@ -50,7 +50,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .btn-p{background:var(--lila);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;flex:1}
 .btn-w{background:#16a34a;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--bor);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:25}
-.wa-f{position:fixed;right:14px;bottom:82px;width:48px;height:48px;border-radius:50%;background:#22c55e;color:#fff;border:none;font-weight:900;z-index:30}
+.wa-f{position:fixed;right:14px;bottom:82px;width:52px;height:52px;border-radius:50%;background:#22c55e;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30}
 .citem{background:var(--fon);border:1px solid var(--bor);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
@@ -99,7 +99,11 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
   <main class="grid" id="grid"></main>
 </section>
 
-<button class="wa-f" type="button" onclick="wa()">WA</button>
+<button class="wa-f" type="button" onclick="wa()" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+  </svg>
+</button>
 
 <div class="modal" id="mp">
   <div class="box">
