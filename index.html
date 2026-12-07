@@ -255,8 +255,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-top: 4px;
+    }
+
+    .modal-acciones {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cantidad-item-modal {
+      background: var(--lila-claro);
+      color: var(--lila-oscuro);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 9px;
+      white-space: nowrap;
     }
 
     .barra-carrito {
@@ -350,7 +366,10 @@
       </div>
       <div class="modal-pie">
         <span class="precio" id="modal-precio">$0</span>
-        <button class="btn-agregar" id="modal-btn-agregar" type="button">Agregar al carrito</button>
+        <div class="modal-acciones">
+          <span class="cantidad-item-modal" id="modal-cantidad">0 seleccionados</span>
+          <button class="btn-agregar" id="modal-btn-agregar" type="button">Agregar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -425,6 +444,7 @@
     const modalTituloEl = document.getElementById("modal-titulo");
     const modalColorEl = document.getElementById("modal-color");
     const modalPrecioEl = document.getElementById("modal-precio");
+    const modalCantidadEl = document.getElementById("modal-cantidad");
     const modalBtnAgregar = document.getElementById("modal-btn-agregar");
     const btnCerrarModal = document.getElementById("btn-cerrar-modal");
 
@@ -459,6 +479,12 @@
         .join("");
     }
 
+    function actualizarCantidadModal() {
+      if (productoAbiertoId === null) return;
+      const cant = carrito[productoAbiertoId] ? carrito[productoAbiertoId].cantidad : 0;
+      modalCantidadEl.textContent = `${cant} seleccionado${cant === 1 ? "" : "s"}`;
+    }
+
     function abrirProducto(id) {
       const producto = productos.find((p) => p.id === id);
       if (!producto) return;
@@ -467,6 +493,7 @@
       modalTituloEl.textContent = producto.modelo;
       modalColorEl.textContent = `Color: ${producto.color}`;
       modalPrecioEl.textContent = `$${producto.precio}`;
+      actualizarCantidadModal();
 
       if (producto.foto) {
         modalFotoEl.innerHTML = `<img src="${producto.foto}" alt="${producto.modelo} ${producto.color}" />`;
@@ -490,6 +517,9 @@
       const actual = carrito[id] ? carrito[id].cantidad : 0;
       carrito[id] = { producto, cantidad: actual + 1 };
       actualizarCarrito();
+      if (productoAbiertoId === id) {
+        actualizarCantidadModal();
+      }
     }
 
     function actualizarCarrito() {
@@ -515,6 +545,7 @@
     btnLimpiar.addEventListener("click", () => {
       Object.keys(carrito).forEach((k) => delete carrito[k]);
       actualizarCarrito();
+      actualizarCantidadModal();
     });
 
     btnWhatsapp.addEventListener("click", () => {
