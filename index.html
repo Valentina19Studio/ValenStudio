@@ -490,4 +490,196 @@
       { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6, foto: "", descripcion: "Silicone Case negro para iPhone 17 Pro Max." },
       { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6, foto: "", descripcion: "Silicone Case en tono Beige suave para iPhone 17 Pro Max." },
 
-      { id: 29, categoria: "Cables",
+      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5, foto: "", descripcion: "Cable USB C a Lightning ideal para carga y transferencia." },
+      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6, foto: "", descripcion: "Cable USB C a USB C práctico para carga y conexión diaria." }
+    ];
+
+    let categoriaActiva = "Todos";
+    let textoBusqueda = "";
+    let productoAbiertoId = null;
+    let cantidadSelector = 1;
+    const carrito = {};
+
+    const catalogoEl = document.getElementById("catalogo");
+    const buscadorEl = document.getElementById("buscador");
+    const filtrosEl = document.getElementById("filtros");
+    const cantidadEl = document.getElementById("cantidad-carrito");
+    const totalEl = document.getElementById("total-carrito");
+    const btnLimpiar = document.getElementById("btn-limpiar");
+    const btnWhatsapp = document.getElementById("btn-whatsapp");
+
+    const modalEl = document.getElementById("modal-producto");
+    const modalCatEl = document.getElementById("modal-cat");
+    const modalFotoEl = document.getElementById("modal-foto");
+    const modalTituloEl = document.getElementById("modal-titulo");
+    const modalColorEl = document.getElementById("modal-color");
+    const modalPrecioEl = document.getElementById("modal-precio");
+    const modalDescripcionEl = document.getElementById("modal-descripcion");
+    const btnQtyMenos = document.getElementById("btn-qty-menos");
+    const btnQtyMas = document.getElementById("btn-qty-mas");
+    const valorQtyEl = document.getElementById("valor-qty");
+    const modalBtnAgregar = document.getElementById("modal-btn-agregar");
+    const estadoAgregadoEl = document.getElementById("estado-agregado");
+    const btnCerrarModal = document.getElementById("btn-cerrar-modal");
+
+    function renderCatalogo() {
+      const filtrados = productos.filter((item) => {
+        const coincideCat = categoriaActiva === "Todos" || item.categoria === categoriaActiva;
+        const busca = textoBusqueda.trim().toLowerCase();
+        const coincideTexto =
+          !busca ||
+          item.modelo.toLowerCase().includes(busca) ||
+          item.color.toLowerCase().includes(busca) ||
+          item.categoria.toLowerCase().includes(busca);
+        return coincideCat && coincideTexto;
+      });
+
+      catalogoEl.innerHTML = filtrados
+        .map(
+          (item) => `
+          <article class="tarjeta" onclick="abrirProducto(${item.id})">
+            <div>
+              <span class="etiqueta-cat">${item.categoria}</span>
+              <div class="modelo">${item.modelo}</div>
+              <div class="color">Color: ${item.color}</div>
+            </div>
+            <div class="pie-tarjeta">
+              <span class="precio">$${item.precio}</span>
+              <button class="btn-agregar" type="button" onclick="event.stopPropagation(); agregarProducto(${item.id}, 1)">Agregar</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function actualizarTextoEstadoModal() {
+      if (productoAbiertoId === null) return;
+      const enCarrito = carrito[productoAbiertoId] ? carrito[productoAbiertoId].cantidad : 0;
+      estadoAgregadoEl.textContent = enCarrito > 0 ? `Tienes ${enCarrito} en tu carrito` : "";
+    }
+
+    function abrirProducto(id) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+      productoAbiertoId = id;
+      cantidadSelector = 1;
+      valorQtyEl.textContent = String(cantidadSelector);
+
+      modalCatEl.textContent = producto.categoria;
+      modalTituloEl.textContent = producto.modelo;
+      modalColorEl.textContent = `Color: ${producto.color}`;
+      modalPrecioEl.textContent = `$${producto.precio.toFixed(2)}`;
+      modalDescripcionEl.textContent =
+        producto.descripcion ||
+        "Forro de excelente ajuste y protección para tu equipo. Escríbenos por WhatsApp para coordinar entrega.";
+
+      if (producto.foto) {
+        modalFotoEl.innerHTML = `<img src="${producto.foto}" alt="${producto.modelo} ${producto.color}" />`;
+      } else {
+        modalFotoEl.textContent = "Foto disponible próximamente";
+      }
+
+      actualizarTextoEstadoModal();
+      modalEl.classList.add("abierto");
+      modalEl.setAttribute("aria-hidden", "false");
+    }
+
+    function cerrarProducto() {
+      productoAbiertoId = null;
+      modalEl.classList.remove("abierto");
+      modalEl.setAttribute("aria-hidden", "true");
+    }
+
+    function agregarProducto(id, cantidad = 1) {
+      const producto = productos.find((p) => p.id === id);
+      if (!producto) return;
+      const actual = carrito[id] ? carrito[id].cantidad : 0;
+      carrito[id] = { producto, cantidad: actual + cantidad };
+      actualizarCarrito();
+      if (productoAbiertoId === id) {
+        actualizarTextoEstadoModal();
+      }
+    }
+
+    function actualizarCarrito() {
+      const items = Object.values(carrito);
+      const totalArticulos = items.reduce((acc, entry) => acc + entry.cantidad, 0);
+      const montoTotal = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
+
+      cantidadEl.textContent =
+        totalArticulos === 1 ? "1 artículo seleccionado" : `${totalArticulos} artículos seleccionados`;
+      totalEl.textContent = `$${montoTotal.toFixed(2)}`;
+    }
+
+    btnQtyMenos.addEventListener("click", () => {
+      if (cantidadSelector > 1) {
+        cantidadSelector -= 1;
+        valorQtyEl.textContent = String(cantidadSelector);
+      }
+    });
+
+    btnQtyMas.addEventListener("click", () => {
+      cantidadSelector += 1;
+      valorQtyEl.textContent = String(cantidadSelector);
+    });
+
+    modalBtnAgregar.addEventListener("click", () => {
+      if (productoAbiertoId !== null) {
+        agregarProducto(productoAbiertoId, cantidadSelector);
+        cantidadSelector = 1;
+        valorQtyEl.textContent = "1";
+      }
+    });
+
+    btnCerrarModal.addEventListener("click", cerrarProducto);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) cerrarProducto();
+    });
+
+    btnLimpiar.addEventListener("click", () => {
+      Object.keys(carrito).forEach((k) => delete carrito[k]);
+      actualizarCarrito();
+      actualizarTextoEstadoModal();
+    });
+
+    btnWhatsapp.addEventListener("click", () => {
+      const items = Object.values(carrito);
+      if (!items.length) {
+        alert("Agrega al menos un producto antes de enviar el pedido por WhatsApp.");
+        return;
+      }
+
+      const lineas = items.map(
+        (entry) =>
+          `• ${entry.cantidad}x ${entry.producto.categoria} — ${entry.producto.modelo} (${entry.producto.color}) = $${(
+            entry.cantidad * entry.producto.precio
+          ).toFixed(2)}`
+      );
+      const total = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
+      const mensaje = `Hola Valen Studio, quiero hacer el siguiente pedido:\n\n${lineas.join(
+        "\n"
+      )}\n\nTotal: $${total.toFixed(2)}`;
+      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, "_blank");
+    });
+
+    filtrosEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filtro-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      categoriaActiva = btn.dataset.cat;
+      renderCatalogo();
+    });
+
+    buscadorEl.addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderCatalogo();
+    });
+
+    renderCatalogo();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
