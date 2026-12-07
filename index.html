@@ -140,13 +140,6 @@
       margin-top: 2px;
     }
 
-    .stock {
-      font-size: 0.76rem;
-      color: var(--lila-oscuro);
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
     .pie-tarjeta {
       display: flex;
       align-items: center;
@@ -270,149 +263,32 @@
     const NUMERO_WHATSAPP = "584120801073";
 
     const productos = [
-      { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8, stock: 1 },
-      { id: 2, categoria: "Forro MagSafe", modelo: "iPhone 13 Pro Max", color: "Azul Celeste", precio: 8, stock: 1 },
-      { id: 3, categoria: "Forro MagSafe", modelo: "iPhone 14 Pro Max", color: "Negro", precio: 8, stock: 1 },
-      { id: 4, categoria: "Forro MagSafe", modelo: "iPhone 13", color: "Natural Titanium", precio: 8, stock: 1 },
-      { id: 5, categoria: "Forro MagSafe", modelo: "iPhone 15", color: "Sand Pink", precio: 8, stock: 1 },
-      { id: 6, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Rojo", precio: 8, stock: 1 },
-      { id: 7, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Blanco", precio: 8, stock: 1 },
-      { id: 8, categoria: "Forro MagSafe", modelo: "iPhone 16", color: "Blanco", precio: 8, stock: 1 },
+      { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8 },
+      { id: 2, categoria: "Forro MagSafe", modelo: "iPhone 13 Pro Max", color: "Azul Celeste", precio: 8 },
+      { id: 3, categoria: "Forro MagSafe", modelo: "iPhone 14 Pro Max", color: "Negro", precio: 8 },
+      { id: 4, categoria: "Forro MagSafe", modelo: "iPhone 13", color: "Natural Titanium", precio: 8 },
+      { id: 5, categoria: "Forro MagSafe", modelo: "iPhone 15", color: "Sand Pink", precio: 8 },
+      { id: 6, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Rojo", precio: 8 },
+      { id: 7, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Blanco", precio: 8 },
+      { id: 8, categoria: "Forro MagSafe", modelo: "iPhone 16", color: "Blanco", precio: 8 },
 
-      { id: 9, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Negro", precio: 8, stock: 1 },
-      { id: 10, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Blanco", precio: 8, stock: 1 },
-      { id: 11, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13 Pro Max", color: "Navy Blue", precio: 8, stock: 1 },
-      { id: 12, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 8, stock: 1 },
-      { id: 13, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Blanco", precio: 8, stock: 1 },
-      { id: 14, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Negro", precio: 8, stock: 1 },
-      { id: 15, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Naranja", precio: 8, stock: 1 },
-      { id: 16, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 8, stock: 1 },
-      { id: 17, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Negro", precio: 8, stock: 1 },
-      { id: 18, categoria: "Forro MagSafe Delgado", modelo: "iPhone 16 Pro Max", color: "Blanco", precio: 8, stock: 1 },
+      { id: 9, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Negro", precio: 8 },
+      { id: 10, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Blanco", precio: 8 },
+      { id: 11, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13 Pro Max", color: "Navy Blue", precio: 8 },
+      { id: 12, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 8 },
+      { id: 13, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Blanco", precio: 8 },
+      { id: 14, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Negro", precio: 8 },
+      { id: 15, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Naranja", precio: 8 },
+      { id: 16, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 8 },
+      { id: 17, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Negro", precio: 8 },
+      { id: 18, categoria: "Forro MagSafe Delgado", modelo: "iPhone 16 Pro Max", color: "Blanco", precio: 8 },
 
-      { id: 19, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 6, stock: 1 },
-      { id: 20, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Verde Manzana", precio: 6, stock: 1 },
-      { id: 21, categoria: "Silicone Case", modelo: "iPhone 15", color: "Naranja", precio: 6, stock: 2 },
-      { id: 22, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Fucsia", precio: 6, stock: 1 },
-      { id: 23, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 6, stock: 1 },
-      { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6, stock: 1 },
-      { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6, stock: 1 },
-      { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6, stock: 1 },
-      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6, stock: 1 },
-      { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6, stock: 1 },
-
-      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5, stock: 1 },
-      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6, stock: 1 }
-    ];
-
-    let categoriaActiva = "Todos";
-    let textoBusqueda = "";
-    const carrito = {};
-
-    const catalogoEl = document.getElementById("catalogo");
-    const buscadorEl = document.getElementById("buscador");
-    const filtrosEl = document.getElementById("filtros");
-    const cantidadEl = document.getElementById("cantidad-carrito");
-    const totalEl = document.getElementById("total-carrito");
-    const btnLimpiar = document.getElementById("btn-limpiar");
-    const btnWhatsapp = document.getElementById("btn-whatsapp");
-
-    function renderCatalogo() {
-      const filtrados = productos.filter((item) => {
-        const coincideCat = categoriaActiva === "Todos" || item.categoria === categoriaActiva;
-        const busca = textoBusqueda.trim().toLowerCase();
-        const coincideTexto =
-          !busca ||
-          item.modelo.toLowerCase().includes(busca) ||
-          item.color.toLowerCase().includes(busca) ||
-          item.categoria.toLowerCase().includes(busca);
-        return coincideCat && coincideTexto;
-      });
-
-      catalogoEl.innerHTML = filtrados
-        .map(
-          (item) => `
-          <article class="tarjeta">
-            <div>
-              <span class="etiqueta-cat">${item.categoria}</span>
-              <div class="modelo">${item.modelo}</div>
-              <div class="color">Color: ${item.color}</div>
-              <div class="stock">${item.stock} disponible${item.stock > 1 ? "s" : ""}</div>
-            </div>
-            <div class="pie-tarjeta">
-              <span class="precio">$${item.precio}</span>
-              <button class="btn-agregar" type="button" onclick="agregarProducto(${item.id})">Agregar</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function agregarProducto(id) {
-      const producto = productos.find((p) => p.id === id);
-      if (!producto) return;
-      const actual = carrito[id] ? carrito[id].cantidad : 0;
-      if (actual >= producto.stock) {
-        alert("Ya agregaste el máximo disponible de este artículo.");
-        return;
-      }
-      carrito[id] = { producto, cantidad: actual + 1 };
-      actualizarCarrito();
-    }
-
-    function actualizarCarrito() {
-      const items = Object.values(carrito);
-      const totalArticulos = items.reduce((acc, entry) => acc + entry.cantidad, 0);
-      const montoTotal = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
-
-      cantidadEl.textContent =
-        totalArticulos === 1 ? "1 artículo seleccionado" : `${totalArticulos} artículos seleccionados`;
-      totalEl.textContent = `$${montoTotal.toFixed(2)}`;
-    }
-
-    btnLimpiar.addEventListener("click", () => {
-      Object.keys(carrito).forEach((k) => delete carrito[k]);
-      actualizarCarrito();
-    });
-
-    btnWhatsapp.addEventListener("click", () => {
-      const items = Object.values(carrito);
-      if (!items.length) {
-        alert("Agrega al menos un producto antes de enviar el pedido por WhatsApp.");
-        return;
-      }
-
-      const lineas = items.map(
-        (entry) =>
-          `• ${entry.cantidad}x ${entry.producto.categoria} — ${entry.producto.modelo} (${entry.producto.color}) = $${(
-            entry.cantidad * entry.producto.precio
-          ).toFixed(2)}`
-      );
-      const total = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
-      const mensaje = `Hola Valen Studio, quiero hacer el siguiente pedido:\n\n${lineas.join(
-        "\n"
-      )}\n\nTotal: $${total.toFixed(2)}`;
-      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
-    });
-
-    filtrosEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filtro-btn");
-      if (!btn) return;
-      document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
-      btn.classList.add("activo");
-      categoriaActiva = btn.dataset.cat;
-      renderCatalogo();
-    });
-
-    buscadorEl.addEventListener("input", (e) => {
-      textoBusqueda = e.target.value;
-      renderCatalogo();
-    });
-
-    renderCatalogo();
-    actualizarCarrito();
-  </script>
-</body>
-</html>
+      { id: 19, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 6 },
+      { id: 20, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Verde Manzana", precio: 6 },
+      { id: 21, categoria: "Silicone Case", modelo: "iPhone 15", color: "Naranja", precio: 6 },
+      { id: 22, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Fucsia", precio: 6 },
+      { id: 23, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 6 },
+      { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6 },
+      { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6 },
+      { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6 },
+      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color:
