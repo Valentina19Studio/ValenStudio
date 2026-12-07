@@ -24,7 +24,7 @@
     body {
       background: var(--fondo);
       color: var(--texto);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     header {
@@ -171,7 +171,6 @@
       background: var(--lila-oscuro);
     }
 
-    /* Vista detallada estilo ficha de tienda */
     .modal-fondo {
       position: fixed;
       inset: 0;
@@ -194,7 +193,7 @@
       background: #ffffff;
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
-      padding: 16px 18px 24px;
+      padding: 16px 18px 26px;
       box-shadow: 0 -10px 30px rgba(76, 29, 149, 0.25);
       display: flex;
       flex-direction: column;
@@ -205,6 +204,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-encabezado-titulo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--lila-oscuro);
     }
 
     .btn-cerrar {
@@ -217,6 +223,7 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .modal-foto {
@@ -291,6 +298,13 @@
       padding: 0 6px;
     }
 
+    .selector-cantidad.pequeno {
+      min-width: 96px;
+      height: 34px;
+      border-radius: 10px;
+      padding: 0 4px;
+    }
+
     .btn-qty {
       width: 32px;
       height: 32px;
@@ -303,6 +317,12 @@
       border-radius: 8px;
     }
 
+    .selector-cantidad.pequeno .btn-qty {
+      width: 26px;
+      height: 26px;
+      font-size: 1rem;
+    }
+
     .btn-qty:active {
       background: var(--lila-claro);
     }
@@ -313,6 +333,11 @@
       color: var(--texto);
       min-width: 24px;
       text-align: center;
+    }
+
+    .selector-cantidad.pequeno .valor-qty {
+      font-size: 0.88rem;
+      min-width: 20px;
     }
 
     .btn-agregar-carrito {
@@ -338,348 +363,115 @@
       min-height: 18px;
     }
 
+    .lista-carrito {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 50vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .carrito-vacio {
+      text-align: center;
+      padding: 28px 14px;
+      background: var(--fondo);
+      border: 1.5px dashed var(--lila-borde);
+      border-radius: 14px;
+      color: #4b5563;
+      font-size: 0.92rem;
+    }
+
+    .item-carrito {
+      background: var(--fondo);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-carrito-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-carrito-titulo {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--texto);
+    }
+
+    .item-carrito-sub {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-top: 2px;
+    }
+
+    .btn-quitar {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-carrito-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-subtotal {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--lila-oscuro);
+    }
+
+    .carrito-resumen-caja {
+      background: var(--lila-claro);
+      border: 1.5px solid var(--lila-borde);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+
+    .carrito-resumen-caja strong {
+      font-size: 1.15rem;
+      color: var(--lila-oscuro);
+    }
+
+    .carrito-acciones-modal {
+      display: flex;
+      gap: 10px;
+    }
+
+    .carrito-acciones-modal .btn-limpiar {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .carrito-acciones-modal .btn-whatsapp {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+    }
+
     .barra-carrito {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: #ffffff;
-      border-top: 2px solid var(--lila-borde);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 -4px 16px rgba(76, 29, 149, 0.12);
-      z-index: 20;
-    }
-
-    .resumen-carrito {
-      font-size: 0.88rem;
-      line-height: 1.3;
-    }
-
-    .resumen-carrito strong {
-      font-size: 1rem;
-      color: var(--lila-oscuro);
-    }
-
-    .acciones-carrito {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-limpiar {
-      background: var(--lila-claro);
-      color: var(--lila-oscuro);
-      border: 1px solid var(--lila-borde);
-      border-radius: 10px;
-      padding: 10px 11px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Valen Studio</h1>
-    <p>Catálogo de forros y accesorios disponibles</p>
-  </header>
-
-  <section class="controles">
-    <input
-      id="buscador"
-      class="buscador"
-      type="search"
-      placeholder="Buscar modelo o color (ej. iPhone 15, Navy Blue, Cable)..."
-    />
-    <div class="filtros" id="filtros">
-      <button class="filtro-btn activo" data-cat="Todos">Todos</button>
-      <button class="filtro-btn" data-cat="Forro MagSafe">Forro MagSafe</button>
-      <button class="filtro-btn" data-cat="Forro MagSafe Delgado">MagSafe Delgado</button>
-      <button class="filtro-btn" data-cat="Silicone Case">Silicone Case</button>
-      <button class="filtro-btn" data-cat="Cables">Cables</button>
-    </div>
-  </section>
-
-  <main class="catalogo" id="catalogo"></main>
-
-  <div class="modal-fondo" id="modal-producto" aria-hidden="true">
-    <div class="modal-caja" role="dialog" aria-modal="true">
-      <div class="modal-superior">
-        <span class="etiqueta-cat" id="modal-cat">Categoría</span>
-        <button class="btn-cerrar" id="btn-cerrar-modal" type="button" aria-label="Cerrar">✕</button>
-      </div>
-      <div class="modal-foto" id="modal-foto">Foto disponible próximamente</div>
-      <div>
-        <div class="modal-titulo" id="modal-titulo">Modelo</div>
-        <div class="modal-color" id="modal-color">Color: —</div>
-      </div>
-      <div class="modal-precio" id="modal-precio">$0</div>
-      <div class="modal-descripcion" id="modal-descripcion">
-        Forro de excelente ajuste y protección para tu equipo. Escríbenos por WhatsApp para coordinar entrega.
-      </div>
-      <div class="modal-compra-fila">
-        <div class="selector-cantidad">
-          <button class="btn-qty" id="btn-qty-menos" type="button" aria-label="Restar">−</button>
-          <span class="valor-qty" id="valor-qty">1</span>
-          <button class="btn-qty" id="btn-qty-mas" type="button" aria-label="Sumar">+</button>
-        </div>
-        <button class="btn-agregar-carrito" id="modal-btn-agregar" type="button">Agregar al carrito</button>
-      </div>
-      <div class="estado-agregado" id="estado-agregado"></div>
-    </div>
-  </div>
-
-  <div class="barra-carrito">
-    <div class="resumen-carrito">
-      <div id="cantidad-carrito">0 artículos seleccionados</div>
-      <div>Total: <strong id="total-carrito">$0.00</strong></div>
-    </div>
-    <div class="acciones-carrito">
-      <button class="btn-limpiar" id="btn-limpiar" type="button">Limpiar</button>
-      <button class="btn-whatsapp" id="btn-whatsapp" type="button">Pedir por WhatsApp</button>
-    </div>
-  </div>
-
-  <script>
-    // Edita aquí tu número de WhatsApp (solo dígitos con código de país):
-    const NUMERO_WHATSAPP = "584120000000";
-
-    const productos = [
-      { id: 1, categoria: "Forro MagSafe", modelo: "iPhone 13/14", color: "Rojo", precio: 8, foto: "", descripcion: "Forro MagSafe resistente en tono rojo, compatible con accesorios magnéticos y carga inalámbrica." },
-      { id: 2, categoria: "Forro MagSafe", modelo: "iPhone 13 Pro Max", color: "Azul Celeste", precio: 8, foto: "", descripcion: "Forro MagSafe en azul celeste con buen agarre y protección diaria para iPhone 13 Pro Max." },
-      { id: 3, categoria: "Forro MagSafe", modelo: "iPhone 14 Pro Max", color: "Negro", precio: 8, foto: "", descripcion: "Forro MagSafe clásico en color negro con ajuste firme para iPhone 14 Pro Max." },
-      { id: 4, categoria: "Forro MagSafe", modelo: "iPhone 13", color: "Natural Titanium", precio: 8, foto: "", descripcion: "Forro MagSafe en tono Natural Titanium para iPhone 13, elegante y funcional." },
-      { id: 5, categoria: "Forro MagSafe", modelo: "iPhone 15", color: "Sand Pink", precio: 8, foto: "", descripcion: "Forro MagSafe en tono Sand Pink suave y combinable para iPhone 15." },
-      { id: 6, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Rojo", precio: 8, foto: "", descripcion: "Forro MagSafe en rojo vibrante con soporte magnético para iPhone 15 Pro Max." },
-      { id: 7, categoria: "Forro MagSafe", modelo: "iPhone 15 Pro Max", color: "Blanco", precio: 8, foto: "", descripcion: "Forro MagSafe blanco limpio y moderno para iPhone 15 Pro Max." },
-      { id: 8, categoria: "Forro MagSafe", modelo: "iPhone 16", color: "Blanco", precio: 8, foto: "", descripcion: "Forro MagSafe en blanco para iPhone 16 con acabado cómodo al tacto." },
-
-      { id: 9, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Negro", precio: 8, foto: "", descripcion: "Versión delgada con MagSafe en negro para quienes prefieren un perfil ligero." },
-      { id: 10, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13/14", color: "Blanco", precio: 8, foto: "", descripcion: "Versión delgada con MagSafe en blanco, cómoda y estilizada para iPhone 13/14." },
-      { id: 11, categoria: "Forro MagSafe Delgado", modelo: "iPhone 13 Pro Max", color: "Navy Blue", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en Navy Blue para iPhone 13 Pro Max." },
-      { id: 12, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en Navy Blue con ajuste preciso para iPhone 14 Pro Max." },
-      { id: 13, categoria: "Forro MagSafe Delgado", modelo: "iPhone 14 Pro Max", color: "Blanco", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en blanco para iPhone 14 Pro Max." },
-      { id: 14, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Negro", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en negro para iPhone 15, práctico y ligero." },
-      { id: 15, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15", color: "Naranja", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en naranja para destacar tu iPhone 15." },
-      { id: 16, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en naranja con compatibilidad magnética para iPhone 15 Pro Max." },
-      { id: 17, categoria: "Forro MagSafe Delgado", modelo: "iPhone 15 Pro Max", color: "Negro", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en negro sobrio y resistente para iPhone 15 Pro Max." },
-      { id: 18, categoria: "Forro MagSafe Delgado", modelo: "iPhone 16 Pro Max", color: "Blanco", precio: 8, foto: "", descripcion: "Forro MagSafe delgado en blanco para iPhone 16 Pro Max." },
-
-      { id: 19, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Navy Blue", precio: 6, foto: "", descripcion: "Silicone Case en Navy Blue con acabado suave al tacto para iPhone 14 Pro Max." },
-      { id: 20, categoria: "Silicone Case", modelo: "iPhone 14 Pro Max", color: "Verde Manzana", precio: 6, foto: "", descripcion: "Silicone Case en Verde Manzana fresco y cómodo para iPhone 14 Pro Max." },
-      { id: 21, categoria: "Silicone Case", modelo: "iPhone 15", color: "Naranja", precio: 6, foto: "", descripcion: "Silicone Case en naranja con buen agarre para iPhone 15." },
-      { id: 22, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Fucsia", precio: 6, foto: "", descripcion: "Silicone Case en fucsia vibrante para iPhone 15 Pro Max." },
-      { id: 23, categoria: "Silicone Case", modelo: "iPhone 15 Pro Max", color: "Naranja", precio: 6, foto: "", descripcion: "Silicone Case en naranja con protección diaria para iPhone 15 Pro Max." },
-      { id: 24, categoria: "Silicone Case", modelo: "iPhone 16", color: "Rojo Vino", precio: 6, foto: "", descripcion: "Silicone Case en Rojo Vino elegante y suave para iPhone 16." },
-      { id: 25, categoria: "Silicone Case", modelo: "iPhone 16 Pro Max", color: "Negro", precio: 6, foto: "", descripcion: "Silicone Case negro clásico para iPhone 16 Pro Max." },
-      { id: 26, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Azul Oscuro", precio: 6, foto: "", descripcion: "Silicone Case en Azul Oscuro con ajuste cómodo para iPhone 17 Pro Max." },
-      { id: 27, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Negro", precio: 6, foto: "", descripcion: "Silicone Case negro para iPhone 17 Pro Max." },
-      { id: 28, categoria: "Silicone Case", modelo: "iPhone 17 Pro Max", color: "Beige", precio: 6, foto: "", descripcion: "Silicone Case en tono Beige suave para iPhone 17 Pro Max." },
-
-      { id: 29, categoria: "Cables", modelo: "Cable USB C - Lightning", color: "Estándar", precio: 5, foto: "", descripcion: "Cable USB C a Lightning ideal para carga y transferencia." },
-      { id: 30, categoria: "Cables", modelo: "Cable USB C - USB C", color: "Estándar", precio: 6, foto: "", descripcion: "Cable USB C a USB C práctico para carga y conexión diaria." }
-    ];
-
-    let categoriaActiva = "Todos";
-    let textoBusqueda = "";
-    let productoAbiertoId = null;
-    let cantidadSelector = 1;
-    const carrito = {};
-
-    const catalogoEl = document.getElementById("catalogo");
-    const buscadorEl = document.getElementById("buscador");
-    const filtrosEl = document.getElementById("filtros");
-    const cantidadEl = document.getElementById("cantidad-carrito");
-    const totalEl = document.getElementById("total-carrito");
-    const btnLimpiar = document.getElementById("btn-limpiar");
-    const btnWhatsapp = document.getElementById("btn-whatsapp");
-
-    const modalEl = document.getElementById("modal-producto");
-    const modalCatEl = document.getElementById("modal-cat");
-    const modalFotoEl = document.getElementById("modal-foto");
-    const modalTituloEl = document.getElementById("modal-titulo");
-    const modalColorEl = document.getElementById("modal-color");
-    const modalPrecioEl = document.getElementById("modal-precio");
-    const modalDescripcionEl = document.getElementById("modal-descripcion");
-    const btnQtyMenos = document.getElementById("btn-qty-menos");
-    const btnQtyMas = document.getElementById("btn-qty-mas");
-    const valorQtyEl = document.getElementById("valor-qty");
-    const modalBtnAgregar = document.getElementById("modal-btn-agregar");
-    const estadoAgregadoEl = document.getElementById("estado-agregado");
-    const btnCerrarModal = document.getElementById("btn-cerrar-modal");
-
-    function renderCatalogo() {
-      const filtrados = productos.filter((item) => {
-        const coincideCat = categoriaActiva === "Todos" || item.categoria === categoriaActiva;
-        const busca = textoBusqueda.trim().toLowerCase();
-        const coincideTexto =
-          !busca ||
-          item.modelo.toLowerCase().includes(busca) ||
-          item.color.toLowerCase().includes(busca) ||
-          item.categoria.toLowerCase().includes(busca);
-        return coincideCat && coincideTexto;
-      });
-
-      catalogoEl.innerHTML = filtrados
-        .map(
-          (item) => `
-          <article class="tarjeta" onclick="abrirProducto(${item.id})">
-            <div>
-              <span class="etiqueta-cat">${item.categoria}</span>
-              <div class="modelo">${item.modelo}</div>
-              <div class="color">Color: ${item.color}</div>
-            </div>
-            <div class="pie-tarjeta">
-              <span class="precio">$${item.precio}</span>
-              <button class="btn-agregar" type="button" onclick="event.stopPropagation(); agregarProducto(${item.id}, 1)">Agregar</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-    }
-
-    function actualizarTextoEstadoModal() {
-      if (productoAbiertoId === null) return;
-      const enCarrito = carrito[productoAbiertoId] ? carrito[productoAbiertoId].cantidad : 0;
-      estadoAgregadoEl.textContent = enCarrito > 0 ? `Tienes ${enCarrito} en tu carrito` : "";
-    }
-
-    function abrirProducto(id) {
-      const producto = productos.find((p) => p.id === id);
-      if (!producto) return;
-      productoAbiertoId = id;
-      cantidadSelector = 1;
-      valorQtyEl.textContent = String(cantidadSelector);
-
-      modalCatEl.textContent = producto.categoria;
-      modalTituloEl.textContent = producto.modelo;
-      modalColorEl.textContent = `Color: ${producto.color}`;
-      modalPrecioEl.textContent = `$${producto.precio.toFixed(2)}`;
-      modalDescripcionEl.textContent =
-        producto.descripcion ||
-        "Forro de excelente ajuste y protección para tu equipo. Escríbenos por WhatsApp para coordinar entrega.";
-
-      if (producto.foto) {
-        modalFotoEl.innerHTML = `<img src="${producto.foto}" alt="${producto.modelo} ${producto.color}" />`;
-      } else {
-        modalFotoEl.textContent = "Foto disponible próximamente";
-      }
-
-      actualizarTextoEstadoModal();
-      modalEl.classList.add("abierto");
-      modalEl.setAttribute("aria-hidden", "false");
-    }
-
-    function cerrarProducto() {
-      productoAbiertoId = null;
-      modalEl.classList.remove("abierto");
-      modalEl.setAttribute("aria-hidden", "true");
-    }
-
-    function agregarProducto(id, cantidad = 1) {
-      const producto = productos.find((p) => p.id === id);
-      if (!producto) return;
-      const actual = carrito[id] ? carrito[id].cantidad : 0;
-      carrito[id] = { producto, cantidad: actual + cantidad };
-      actualizarCarrito();
-      if (productoAbiertoId === id) {
-        actualizarTextoEstadoModal();
-      }
-    }
-
-    function actualizarCarrito() {
-      const items = Object.values(carrito);
-      const totalArticulos = items.reduce((acc, entry) => acc + entry.cantidad, 0);
-      const montoTotal = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
-
-      cantidadEl.textContent =
-        totalArticulos === 1 ? "1 artículo seleccionado" : `${totalArticulos} artículos seleccionados`;
-      totalEl.textContent = `$${montoTotal.toFixed(2)}`;
-    }
-
-    btnQtyMenos.addEventListener("click", () => {
-      if (cantidadSelector > 1) {
-        cantidadSelector -= 1;
-        valorQtyEl.textContent = String(cantidadSelector);
-      }
-    });
-
-    btnQtyMas.addEventListener("click", () => {
-      cantidadSelector += 1;
-      valorQtyEl.textContent = String(cantidadSelector);
-    });
-
-    modalBtnAgregar.addEventListener("click", () => {
-      if (productoAbiertoId !== null) {
-        agregarProducto(productoAbiertoId, cantidadSelector);
-        cantidadSelector = 1;
-        valorQtyEl.textContent = "1";
-      }
-    });
-
-    btnCerrarModal.addEventListener("click", cerrarProducto);
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) cerrarProducto();
-    });
-
-    btnLimpiar.addEventListener("click", () => {
-      Object.keys(carrito).forEach((k) => delete carrito[k]);
-      actualizarCarrito();
-      actualizarTextoEstadoModal();
-    });
-
-    btnWhatsapp.addEventListener("click", () => {
-      const items = Object.values(carrito);
-      if (!items.length) {
-        alert("Agrega al menos un producto antes de enviar el pedido por WhatsApp.");
-        return;
-      }
-
-      const lineas = items.map(
-        (entry) =>
-          `• ${entry.cantidad}x ${entry.producto.categoria} — ${entry.producto.modelo} (${entry.producto.color}) = $${(
-            entry.cantidad * entry.producto.precio
-          ).toFixed(2)}`
-      );
-      const total = items.reduce((acc, entry) => acc + entry.cantidad * entry.producto.precio, 0);
-      const mensaje = `Hola Valen Studio, quiero hacer el siguiente pedido:\n\n${lineas.join(
-        "\n"
-      )}\n\nTotal: $${total.toFixed(2)}`;
-      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
-    });
-
-    filtrosEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filtro-btn");
-      if (!btn) return;
-      document.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
-      btn.classList.add("activo");
-      categoriaActiva = btn.dataset.cat;
-      renderCatalogo();
-    });
-
-    buscadorEl.addEventListener("input", (e) => {
-      textoBusqueda = e.target.value;
-      renderCatalogo();
-    });
-
-    renderCatalogo();
-    actualizarCarrito();
-  </script>
-</body>
-</html>
+      border-top: 2px solid var(--
