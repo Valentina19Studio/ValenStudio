@@ -5,26 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Valen Studio</title>
 <style>
-:root{--osc:#2e1065;--med:#6d28d9;--lila:#7c3aed;--cla:#f3e8ff;--bor:#ddd6fe;--txt:#1e1b4b;--fon:#faf7ff}
+:root{--osc:#240c4c;--med:#4c1d95;--lila:#7c3aed;--suave:#e9d5ff;--cla:#f3e8ff;--bor:#ddd6fe;--txt:#1e1b4b;--fon:#faf7ff}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
-body{background:var(--fon);color:var(--txt);padding-bottom:95px}
-#pre{position:fixed;inset:0;background:linear-gradient(160deg,var(--med),var(--osc));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:99;transition:opacity .3s}
-#pre.out{opacity:0;pointer-events:none}
-.ring{width:105px;height:105px;border-radius:50%;border:2px solid #ddd6fe;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800}
-.bar-w{width:75%;max-width:300px}
-.track{height:4px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}
-.fill{height:100%;width:0;background:#e9d5ff;transition:width .15s}
-.pct{text-align:right;font-style:italic;font-weight:700;margin-top:6px}
+html{scroll-behavior:smooth}
+body{background:var(--fon);color:var(--txt);padding-bottom:96px}
+#pre{position:fixed;inset:0;background:radial-gradient(circle at top,var(--med),var(--osc));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:42px 24px 36px;z-index:99;transition:opacity .35s,visibility .35s}
+#pre.out{opacity:0;visibility:hidden;pointer-events:none}
+.pre-top{height:24px}
+.pre-mid{display:flex;align-items:center;justify-content:center;position:relative;width:154px;height:154px;margin:auto}
+.ring-dash{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(233,213,255,.45);animation:spinSlow 9s linear infinite}
+.ring-arc{position:absolute;inset:0;border-radius:50%;border:2.5px solid transparent;border-top-color:var(--suave);border-right-color:rgba(233,213,255,.55);animation:spinFast 1.35s linear infinite}
+.logo-box{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:900;font-size:1.35rem;letter-spacing:1px;color:var(--suave);background:#d8b4fe}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinFast{to{transform:rotate(360deg)}}
+.pre-bot{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.track{height:2px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--suave);transition:width .14s}
+.pct{text-align:right;font-style:italic;font-weight:700;font-size:1.05rem;color:var(--suave)}
 header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;position:sticky;top:0;z-index:20}
 .top{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.brand{font-weight:900;font-size:1.15rem;color:var(--osc)}
+.brand-w{display:flex;align-items:center;gap:8px}
+.brand-ico{width:34px;height:34px;border-radius:50%;background:var(--cla);border:1.5px solid var(--bor);color:var(--osc);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;overflow:hidden}
+.brand-ico img{width:100%;height:100%;object-fit:cover}
+.brand{font-weight:900;font-size:1.12rem;color:var(--osc)}
 .bus{width:100%;max-width:960px;display:block;margin:8px auto 0;padding:9px 12px;border:1.5px solid var(--bor);border-radius:10px;background:var(--fon)}
 .hero{max-width:960px;margin:12px auto 0;padding:0 12px}
-.hero-box{background:linear-gradient(135deg,var(--osc),var(--lila));color:#fff;border-radius:16px;padding:20px 16px;display:flex;flex-direction:column;gap:10px}
-.hero-box h1{font-size:1.7rem;line-height:1.1}
-.hero-btns{display:flex;gap:8px;flex-wrap:wrap}
-.b-w{background:#fff;color:var(--osc);border:none;border-radius:10px;padding:9px 14px;font-weight:800}
-.b-o{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:9px 14px;font-weight:700}
+.hero-box{background:linear-gradient(150deg,#2e1065 0%,#5b21b6 55%,#7c3aed 100%);color:#fff;border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 24px rgba(76,29,149,.18)}
+.tag-pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:99px;padding:5px 11px;font-size:.7rem;font-weight:800;letter-spacing:.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399}
+.hero-box h1{font-size:1.85rem;line-height:1.08;font-weight:900}
+.hero-box h1 span{display:block;font-style:italic;font-weight:500;color:var(--suave)}
+.hero-sub{font-size:.9rem;line-height:1.4;color:#f5f3ff}
+.hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b-w{background:#fff;color:var(--osc);border:none;border-radius:11px;padding:10px 12px;font-weight:800;font-size:.86rem}
+.b-o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:11px;padding:10px 12px;font-weight:700;font-size:.86rem}
+.social-row{display:flex;align-items:center;gap:10px;padding-top:2px}
+.social-lbl{font-size:.82rem;color:var(--suave);font-weight:600}
+.ig-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--suave);border-top:1px solid rgba(255,255,255,.16);padding-top:9px}
 .cinta{margin-top:12px;background:var(--lila);color:#fff;padding:8px 12px;font-size:.74rem;font-weight:800;text-align:center;white-space:nowrap;overflow-x:auto}
 .wrap{max-width:960px;margin:12px auto 0;padding:0 12px}
 .fils{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
@@ -50,14 +69,20 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .btn-p{background:var(--lila);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;flex:1}
 .btn-w{background:#16a34a;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--bor);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:25}
-.wa-f{position:fixed;right:14px;bottom:82px;width:52px;height:52px;border-radius:50%;background:#22c55e;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30}
+.wa-f{position:fixed;right:14px;bottom:82px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30;animation:pulseWa 2s infinite}
+@keyframes pulseWa{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .citem{background:var(--fon);border:1px solid var(--bor);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
 <div id="pre">
-  <div class="ring">Valen<br>Studio</div>
-  <div class="bar-w">
+  <div class="pre-top"></div>
+  <div class="pre-mid">
+    <div class="ring-dash"></div>
+    <div class="ring-arc"></div>
+    <div class="logo-box" id="pre-logo">VS</div>
+  </div>
+  <div class="pre-bot">
     <div class="track"><div class="fill" id="fill"></div></div>
     <div class="pct" id="pct">0%</div>
   </div>
@@ -65,7 +90,10 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <header>
   <div class="top">
-    <div class="brand">Valen Studio</div>
+    <div class="brand-w">
+      <div class="brand-ico" id="top-logo">VS</div>
+      <div class="brand">Valen Studio</div>
+    </div>
     <div style="display:flex;gap:8px">
       <button class="btn-s" type="button" onclick="ir()">Catálogo</button>
       <button class="btn-s" type="button" onclick="abrirCart()">🛒 <span id="top-c">0</span></button>
@@ -76,16 +104,28 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <section class="hero">
   <div class="hero-box">
-    <span style="font-size:.72rem;font-weight:800;opacity:.9">CATÁLOGO ONLINE</span>
-    <h1>Lo último en <i>forros y cables</i></h1>
-    <p style="font-size:.9rem;opacity:.95">Arma tu pedido y envíalo directo por WhatsApp.</p>
+    <div class="tag-pill"><span class="dot"></span> CATÁLOGO ONLINE • NUEVOS INGRESOS</div>
+    <h1>Lo último en <span>forros y cables</span></h1>
+    <p class="hero-sub">Forros MagSafe, MagSafe Delgado, Silicone Cases y cables. Arma tu pedido y envíalo directo por WhatsApp.</p>
     <div class="hero-btns">
       <button class="b-w" type="button" onclick="ir()">Explorar catálogo ↓</button>
       <button class="b-o" type="button" onclick="wa()">Escríbenos</button>
     </div>
+    <div class="social-row">
+      <span class="social-lbl">Síguenos</span>
+      <a class="ig-btn" href="https://instagram.com/valen_studio.ve" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span>• 30 referencias</span>
+      <span>• 4 categorías</span>
+      <span>• Atención directa por WhatsApp</span>
+    </div>
   </div>
 </section>
-
 <div class="cinta">FORRO MAGSAFE • MAGSAFE DELGADO • SILICONE CASE • CABLES</div>
 
 <section class="wrap" id="sec">
@@ -100,7 +140,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 </section>
 
 <button class="wa-f" type="button" onclick="wa()" aria-label="WhatsApp">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
   </svg>
 </button>
@@ -150,6 +190,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <script>
 const WA="584120801073";
+const LOGO_URL="logo.png";
 const P=[
  [1,"Forro MagSafe","iPhone 13/14","Rojo",8],
  [2,"Forro MagSafe","iPhone 13 Pro Max","Azul Celeste",8],
@@ -186,11 +227,25 @@ const P=[
 let cat="Todos",q="",pid=null,qty=1;
 const cart={};
 
+function aplicarLogo(){
+  if(!LOGO_URL)return;
+  const pre=document.getElementById("pre-logo");
+  const top=document.getElementById("top-logo");
+  const imgPre=new Image();
+  imgPre.src=LOGO_URL;
+  imgPre.alt="Valen Studio";
+  imgPre.onload=()=>{pre.innerHTML="";pre.appendChild(imgPre)};
+  const imgTop=new Image();
+  imgTop.src=LOGO_URL;
+  imgTop.alt="Valen Studio";
+  imgTop.onload=()=>{top.innerHTML="";top.appendChild(imgTop)};
+}
+
 function carga(){
   let n=0;
   const t=setInterval(()=>{
-    n+=10;
-    if(n>=100){n=100;fill.style.width="100%";pct.textContent="100%";clearInterval(t);setTimeout(()=>pre.classList.add("out"),220)}
+    n+=5;
+    if(n>=100){n=100;fill.style.width="100%";pct.textContent="100%";clearInterval(t);setTimeout(()=>pre.classList.add("out"),240)}
     else{fill.style.width=n+"%";pct.textContent=n+"%"}
   },40);
 }
@@ -279,7 +334,7 @@ function wa(){
 fils.onclick=e=>{const b=e.target.closest(".fbtn");if(!b)return;fils.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");cat=b.dataset.c;render()};
 bus.oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
 
-carga();render();actAll();
+aplicarLogo();carga();render();actAll();
 </script>
 </body>
 </html>
