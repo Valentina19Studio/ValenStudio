@@ -67,22 +67,36 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .c-step{margin-top:6px;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--osc);border-radius:9px;padding:3px 6px;background:var(--fon)}
 .c-step button{width:28px;height:28px;border:none;border-radius:7px;background:var(--cla);color:var(--osc);font-weight:900;font-size:1rem}
 .c-step span{font-weight:800;font-size:.9rem;color:var(--osc)}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:rgba(36,12,76,.95);color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.fly-thumb{position:fixed;z-index:80;pointer-events:none;border-radius:10px;border:2px solid #fff;box-shadow:0 12px 24px rgba(0,0,0,.28);background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;text-align:center;overflow:hidden;transition:all .55s cubic-bezier(.22,.9,.36,1)}
+.fly-thumb img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:rgba(36,12,76,.96);color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.sum-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(36,12,76,.96);color:#fff;border-radius:14px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:28;box-shadow:0 10px 24px rgba(36,12,76,.3)}
+.sum-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(36,12,76,.97);color:#fff;border-radius:14px;padding:13px 15px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:28;box-shadow:0 10px 24px rgba(36,12,76,.3)}
 .sum-bar.show{display:flex}
 .sum-bar.has-wa{right:76px}
 .wa-f{position:fixed;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30;animation:pulseWa 2s infinite}
 @keyframes pulseWa{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .modal{position:fixed;inset:0;background:rgba(30,27,75,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex}
-.box{width:100%;max-width:500px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.qty{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bor);border-radius:10px;padding:4px 8px}
+.qty{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bor);border-radius:10px;padding:3px 7px;background:#fff}
+.qty button{width:26px;height:26px;border:none;border-radius:7px;background:var(--cla);color:var(--osc);font-weight:900}
 .btn-s{background:var(--cla);color:var(--osc);border:1px solid var(--bor);border-radius:9px;padding:8px 11px;font-weight:700}
 .btn-p{background:var(--lila);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;flex:1}
-.btn-w{background:#16a34a;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800}
-.citem{background:var(--fon);border:1px solid var(--bor);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.btn-w{background:#25d366;color:#fff;border:none;border-radius:12px;padding:12px 14px;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.citem{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #ede9fe}
+.c-thumb{width:54px;height:54px;border-radius:10px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-align:center;flex-shrink:0;overflow:hidden}
+.c-thumb img{width:100%;height:100%;object-fit:cover}
+.c-info{flex:1;display:flex;flex-direction:column;gap:4px}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.c-sub{font-size:.78rem;color:#15803d;font-weight:700}
+.c-bot{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.del-link{background:none;border:none;color:#dc2626;font-size:.78rem;font-weight:700;cursor:pointer}
+.note-box{background:var(--fon);border-left:3.5px solid var(--osc);border-radius:10px;padding:10px 12px;font-size:.8rem;color:#4b5563}
+.note-box strong{display:inline-block;background:var(--osc);color:#fff;font-size:.68rem;padding:2px 7px;border-radius:5px;margin-bottom:4px;letter-spacing:.4px}
+.inp{width:100%;border:1.5px solid var(--bor);border-radius:10px;padding:10px 12px;font-size:.86rem;color:var(--txt);background:#fff}
+.vaciar-link{background:none;border:none;color:#6b7280;font-size:.82rem;text-decoration:underline;align-self:center;padding:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -107,7 +121,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
     </div>
     <div class="top-r">
       <button class="btn-s" type="button" onclick="ir()">Catálogo</button>
-      <button class="cart-cir" type="button" onclick="abrirCart()" aria-label="Ver pedido">
+      <button class="cart-cir" id="top-cart-btn" type="button" onclick="abrirCart()" aria-label="Ver pedido">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
         </svg>
@@ -155,10 +169,10 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
   <main class="grid" id="grid"></main>
 </section>
 
-<div class="toast" id="toast">Agregado al pedido ✓</div>
+<div class="toast" id="toast">Agregado al carrito ✓</div>
 
 <div class="sum-bar has-wa" id="sum-bar" onclick="abrirCart()">
-  <strong style="font-size:.9rem">Arma tu pedido</strong>
+  <strong style="font-size:.92rem">Ver carrito</strong>
   <strong id="b-tot" style="font-size:1rem;color:var(--suave)">$0.00</strong>
 </div>
 
@@ -178,9 +192,9 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
     <p class="col" id="p-des"></p>
     <div class="row">
       <div class="qty">
-        <button class="btn-s" type="button" onclick="chgQ(-1)">−</button>
+        <button type="button" onclick="chgQ(-1)">−</button>
         <span id="q-val">1</span>
-        <button class="btn-s" type="button" onclick="chgQ(1)">+</button>
+        <button type="button" onclick="chgQ(1)">+</button>
       </div>
       <button class="btn-p" type="button" onclick="addSel()">🛒 Agregar</button>
     </div>
@@ -190,13 +204,23 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <div class="modal" id="mc">
   <div class="box">
-    <div class="row"><strong>🛒 Arma tu pedido</strong><button class="btn-s" type="button" onclick="cerrar('mc')">✕</button></div>
-    <div id="c-list" style="display:flex;flex-direction:column;gap:8px"></div>
-    <div class="row"><span id="c-cnt">0 artículos</span><strong id="c-tot">$0.00</strong></div>
     <div class="row">
-      <button class="btn-s" type="button" onclick="vaciar()">Vaciar</button>
-      <button class="btn-w" type="button" style="flex:1" onclick="wa()">Pedir por WhatsApp</button>
+      <h2 style="font-size:1.15rem;font-weight:900">Tu carrito</h2>
+      <button class="btn-s" type="button" onclick="cerrar('mc')">✕</button>
     </div>
+    <div id="c-list"></div>
+    <div class="note-box">
+      <strong>VALEN STUDIO</strong><br>
+      Consulta disponibilidad y coordinación de entrega al enviar tu pedido por WhatsApp.
+    </div>
+    <div class="row" style="padding-top:4px">
+      <span style="font-size:.82rem;font-weight:800;color:#4b5563">TOTAL ESTIMADO</span>
+      <strong id="c-tot" style="font-size:1.25rem;color:var(--osc)">$0.00</strong>
+    </div>
+    <input id="c-nom" class="inp" type="text" placeholder="Tu nombre *">
+    <input id="c-dir" class="inp" type="text" placeholder="Dirección, zona para el delivery o comentarios (opcional)">
+    <button class="btn-w" type="button" onclick="wa()">Pagar por WhatsApp</button>
+    <button class="vaciar-link" type="button" onclick="vaciar()">Vaciar carrito</button>
   </div>
 </div>
 
@@ -273,6 +297,32 @@ function mostrarAviso(txt){
   toastTimer=setTimeout(()=>el.classList.remove("show"),1600);
 }
 
+function volarAlCarrito(id){
+  const card=document.getElementById("card-"+id);
+  const target=document.getElementById("top-cart-btn");
+  if(!card||!target)return;
+  const box=card.querySelector(".imgbox")||card;
+  const r1=box.getBoundingClientRect();
+  const r2=target.getBoundingClientRect();
+  const fly=document.createElement("div");
+  fly.className="fly-thumb";
+  fly.style.left=r1.left+"px";
+  fly.style.top=r1.top+"px";
+  fly.style.width=r1.width+"px";
+  fly.style.height=r1.height+"px";
+  fly.innerHTML=box.innerHTML;
+  document.body.appendChild(fly);
+  requestAnimationFrame(()=>{
+    fly.style.left=(r2.left+r2.width/2-18)+"px";
+    fly.style.top=(r2.top+r2.height/2-18)+"px";
+    fly.style.width="36px";
+    fly.style.height="36px";
+    fly.style.opacity=".25";
+    fly.style.borderRadius="50%";
+  });
+  setTimeout(()=>fly.remove(),580);
+}
+
 function ctrlCardHtml(id){
   const c=cart[id]?cart[id].cantidad:0;
   if(!c)return`<button class="add" type="button" onclick="event.stopPropagation();add(${id},1)">Agregar</button>`;
@@ -286,7 +336,7 @@ function ctrlCardHtml(id){
 function render(){
   const list=P.filter(x=>(cat==="Todos"||x.categoria===cat)&&(!q||`${x.modelo} ${x.color} ${x.categoria}`.toLowerCase().includes(q)));
   grid.innerHTML=list.map(x=>`
-    <article class="card" onclick="abrirProd(${x.id})">
+    <article class="card" id="card-${x.id}" onclick="abrirProd(${x.id})">
       <div class="imgbox">${x.foto?`<img src="${x.foto}">`:`${x.categoria}<br>${x.color}`}</div>
       <div class="cbody">
         <div class="cat">${x.categoria}</div>
@@ -323,8 +373,9 @@ function addSel(){if(pid!==null){add(pid,qty);qty=1;document.getElementById("q-v
 function add(id,c){
   const x=P.find(i=>i.id===id); if(!x)return;
   cart[id]={producto:x,cantidad:(cart[id]?cart[id].cantidad:0)+c};
+  volarAlCarrito(id);
   actAll();
-  mostrarAviso("Agregado al pedido ✓");
+  mostrarAviso("Agregado al carrito ✓");
 }
 
 function chgC(id,d){
@@ -345,7 +396,6 @@ function actAll(){
   const cnt=items.reduce((a,b)=>a+b.cantidad,0);
   const tot=items.reduce((a,b)=>a+b.cantidad*b.producto.precio,0);
   document.getElementById("b-tot").textContent="$"+tot.toFixed(2);
-  document.getElementById("c-cnt").textContent=`${cnt} artículo${cnt===1?"":"s"}`;
   document.getElementById("c-tot").textContent="$"+tot.toFixed(2);
   const badge=document.getElementById("top-c");
   badge.textContent=cnt;
@@ -355,9 +405,26 @@ function actAll(){
   actEst();
   document.getElementById("c-list").innerHTML=items.length?items.map(e=>`
     <div class="citem">
-      <div class="row"><div><strong>${e.producto.modelo}</strong> <span class="col">(${e.producto.color})</span></div><button class="btn-s" type="button" onclick="chgC(${e.producto.id},-${e.cantidad})">Quitar</button></div>
-      <div class="row"><div class="qty"><button class="btn-s" type="button" onclick="chgC(${e.producto.id},-1)">−</button><span>${e.cantidad}</span><button class="btn-s" type="button" onclick="chgC(${e.producto.id},1)">+</button></div><strong>$${(e.cantidad*e.producto.precio).toFixed(2)}</strong></div>
-    </div>`).join(""):`<div class="col" style="text-align:center;padding:14px">Tu pedido está vacío.</div>`;
+      <div class="c-thumb">${e.producto.foto?`<img src="${e.producto.foto}">`:`${e.producto.categoria.split(" ")[0]}<br>${e.producto.color.split(" ")[0]}`}</div>
+      <div class="c-info">
+        <div class="c-top">
+          <div>
+            <strong style="font-size:.9rem">${e.producto.modelo}</strong>
+            <div class="col">${e.producto.categoria} • ${e.producto.color}</div>
+          </div>
+          <strong style="font-size:.95rem">$${(e.cantidad*e.producto.precio).toFixed(2)}</strong>
+        </div>
+        <div class="c-sub">$${e.producto.precio.toFixed(2)} c/u</div>
+        <div class="c-bot">
+          <div class="qty">
+            <button type="button" onclick="chgC(${e.producto.id},-1)">−</button>
+            <span>${e.cantidad}</span>
+            <button type="button" onclick="chgC(${e.producto.id},1)">+</button>
+          </div>
+          <button class="del-link" type="button" onclick="chgC(${e.producto.id},-${e.cantidad})">Eliminar</button>
+        </div>
+      </div>
+    </div>`).join(""):`<div class="col" style="text-align:center;padding:16px">Tu carrito está vacío.</div>`;
 }
 
 function abrirCart(){actAll();mc.classList.add("open")}
@@ -365,10 +432,15 @@ function vaciar(){Object.keys(cart).forEach(k=>delete cart[k]);actAll()}
 
 function wa(){
   const items=Object.values(cart);
+  const nom=document.getElementById("c-nom")?document.getElementById("c-nom").value.trim():"";
+  const dir=document.getElementById("c-dir")?document.getElementById("c-dir").value.trim():"";
   if(!items.length){window.open(`https://wa.me/${WA}?text=${encodeURIComponent("Hola Valen Studio, quiero consultar el catálogo.")}`,"_blank");return}
   const lines=items.map(e=>`• ${e.cantidad}x ${e.producto.categoria} — ${e.producto.modelo} (${e.producto.color}) = $${(e.cantidad*e.producto.precio).toFixed(2)}`);
   const tot=items.reduce((a,b)=>a+b.cantidad*b.producto.precio,0);
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Valen Studio, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: $${tot.toFixed(2)}`)}`,"_blank");
+  let msg=`Hola Valen Studio, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: $${tot.toFixed(2)}`;
+  if(nom)msg+=`\nNombre: ${nom}`;
+  if(dir)msg+=`\nEntrega / Comentarios: ${dir}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
 }
 
 fils.onclick=e=>{const b=e.target.closest(".fbtn");if(!b)return;fils.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");cat=b.dataset.c;render()};
