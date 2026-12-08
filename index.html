@@ -8,7 +8,7 @@
 :root{--osc:#240c4c;--med:#4c1d95;--lila:#7c3aed;--suave:#e9d5ff;--cla:#f3e8ff;--bor:#ddd6fe;--txt:#1e1b4b;--fon:#faf7ff}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
 html{scroll-behavior:smooth}
-body{background:var(--fon);color:var(--txt);padding-bottom:96px}
+body{background:var(--fon);color:var(--txt);padding-bottom:84px}
 #pre{position:fixed;inset:0;background:radial-gradient(circle at top,var(--med),var(--osc));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:42px 24px 36px;z-index:99;transition:opacity .35s,visibility .35s}
 #pre.out{opacity:0;visibility:hidden;pointer-events:none}
 .pre-top{height:24px}
@@ -26,9 +26,13 @@ body{background:var(--fon);color:var(--txt);padding-bottom:96px}
 header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;position:sticky;top:0;z-index:20}
 .top{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand-w{display:flex;align-items:center;gap:8px}
-.brand-ico{width:34px;height:34px;border-radius:50%;background:var(--cla);border:1.5px solid var(--bor);color:var(--osc);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;overflow:hidden}
+.brand-ico{width:36px;height:36px;border-radius:50%;background:var(--cla);border:1.5px solid var(--bor);color:var(--osc);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;overflow:hidden}
 .brand-ico img{width:100%;height:100%;object-fit:cover}
 .brand{font-weight:900;font-size:1.12rem;color:var(--osc)}
+.top-r{display:flex;align-items:center;gap:8px}
+.cart-cir{position:relative;width:40px;height:40px;border-radius:50%;background:var(--osc);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.badge-n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--lila);color:#fff;font-size:.7rem;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.badge-n.show{display:flex}
 .bus{width:100%;max-width:960px;display:block;margin:8px auto 0;padding:9px 12px;border:1.5px solid var(--bor);border-radius:10px;background:var(--fon)}
 .hero{max-width:960px;margin:12px auto 0;padding:0 12px}
 .hero-box{background:linear-gradient(150deg,#2e1065 0%,#5b21b6 55%,#7c3aed 100%);color:#fff;border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 24px rgba(76,29,149,.18)}
@@ -60,6 +64,16 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .col{font-size:.8rem;color:#4b5563}
 .pre{font-weight:900;color:#15803d;margin-top:2px}
 .add{margin-top:6px;width:100%;background:var(--osc);color:#fff;border:none;border-radius:9px;padding:8px;font-weight:700}
+.c-step{margin-top:6px;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--osc);border-radius:9px;padding:3px 6px;background:var(--fon)}
+.c-step button{width:28px;height:28px;border:none;border-radius:7px;background:var(--cla);color:var(--osc);font-weight:900;font-size:1rem}
+.c-step span{font-weight:800;font-size:.9rem;color:var(--osc)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:rgba(36,12,76,.95);color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sum-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(36,12,76,.96);color:#fff;border-radius:14px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:28;box-shadow:0 10px 24px rgba(36,12,76,.3)}
+.sum-bar.show{display:flex}
+.sum-bar.has-wa{right:76px}
+.wa-f{position:fixed;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30;animation:pulseWa 2s infinite}
+@keyframes pulseWa{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .modal{position:fixed;inset:0;background:rgba(30,27,75,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex}
 .box{width:100%;max-width:500px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -68,9 +82,6 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .btn-s{background:var(--cla);color:var(--osc);border:1px solid var(--bor);border-radius:9px;padding:8px 11px;font-weight:700}
 .btn-p{background:var(--lila);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;flex:1}
 .btn-w{background:#16a34a;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--bor);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:25}
-.wa-f{position:fixed;right:14px;bottom:82px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30;animation:pulseWa 2s infinite}
-@keyframes pulseWa{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .citem{background:var(--fon);border:1px solid var(--bor);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
@@ -94,9 +105,14 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
       <div class="brand-ico" id="top-logo">VS</div>
       <div class="brand">Valen Studio</div>
     </div>
-    <div style="display:flex;gap:8px">
+    <div class="top-r">
       <button class="btn-s" type="button" onclick="ir()">Catálogo</button>
-      <button class="btn-s" type="button" onclick="abrirCart()">🛒 <span id="top-c">0</span></button>
+      <button class="cart-cir" type="button" onclick="abrirCart()" aria-label="Ver pedido">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
+        </svg>
+        <span class="badge-n" id="top-c">0</span>
+      </button>
     </div>
   </div>
   <input id="bus" class="bus" type="search" placeholder="Buscar modelo o color...">
@@ -139,6 +155,13 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
   <main class="grid" id="grid"></main>
 </section>
 
+<div class="toast" id="toast">Agregado al pedido ✓</div>
+
+<div class="sum-bar has-wa" id="sum-bar" onclick="abrirCart()">
+  <strong style="font-size:.9rem">Arma tu pedido</strong>
+  <strong id="b-tot" style="font-size:1rem;color:var(--suave)">$0.00</strong>
+</div>
+
 <button class="wa-f" type="button" onclick="wa()" aria-label="WhatsApp">
   <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
@@ -167,24 +190,13 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 
 <div class="modal" id="mc">
   <div class="box">
-    <div class="row"><strong>🛒 Tu pedido</strong><button class="btn-s" type="button" onclick="cerrar('mc')">✕</button></div>
+    <div class="row"><strong>🛒 Arma tu pedido</strong><button class="btn-s" type="button" onclick="cerrar('mc')">✕</button></div>
     <div id="c-list" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="row"><span id="c-cnt">0 artículos</span><strong id="c-tot">$0.00</strong></div>
     <div class="row">
       <button class="btn-s" type="button" onclick="vaciar()">Vaciar</button>
       <button class="btn-w" type="button" style="flex:1" onclick="wa()">Pedir por WhatsApp</button>
     </div>
-  </div>
-</div>
-
-<div class="bar">
-  <div onclick="abrirCart()" style="cursor:pointer">
-    <div id="b-cnt">0 artículos seleccionados</div>
-    <div>Total: <strong id="b-tot">$0.00</strong></div>
-  </div>
-  <div style="display:flex;gap:8px">
-    <button class="btn-s" type="button" onclick="abrirCart()">🛒 <span id="bar-c">0</span></button>
-    <button class="btn-w" type="button" onclick="wa()">WhatsApp</button>
   </div>
 </div>
 
@@ -224,7 +236,7 @@ const P=[
  [30,"Cables","Cable USB C - USB C","Estándar",6]
 ].map(([id,categoria,modelo,color,precio])=>({id,categoria,modelo,color,precio,foto:"",descripcion:`${categoria} para ${modelo}, color ${color}.`}));
 
-let cat="Todos",q="",pid=null,qty=1;
+let cat="Todos",q="",pid=null,qty=1,toastTimer=null;
 const cart={};
 
 function aplicarLogo(){
@@ -253,6 +265,24 @@ function carga(){
 function ir(){sec.scrollIntoView({behavior:"smooth"})}
 function cerrar(id){document.getElementById(id).classList.remove("open")}
 
+function mostrarAviso(txt){
+  const el=document.getElementById("toast");
+  el.textContent=txt;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1600);
+}
+
+function ctrlCardHtml(id){
+  const c=cart[id]?cart[id].cantidad:0;
+  if(!c)return`<button class="add" type="button" onclick="event.stopPropagation();add(${id},1)">Agregar</button>`;
+  return`<div class="c-step" onclick="event.stopPropagation()">
+    <button type="button" onclick="chgC(${id},-1)">−</button>
+    <span>${c}</span>
+    <button type="button" onclick="chgC(${id},1)">+</button>
+  </div>`;
+}
+
 function render(){
   const list=P.filter(x=>(cat==="Todos"||x.categoria===cat)&&(!q||`${x.modelo} ${x.color} ${x.categoria}`.toLowerCase().includes(q)));
   grid.innerHTML=list.map(x=>`
@@ -263,9 +293,16 @@ function render(){
         <div class="mod">${x.modelo}</div>
         <div class="col">${x.color}</div>
         <div class="pre">$${x.precio.toFixed(2)}</div>
-        <button class="add" type="button" onclick="event.stopPropagation();add(${x.id},1)">Agregar</button>
+        <div id="ctrl-${x.id}">${ctrlCardHtml(x.id)}</div>
       </div>
     </article>`).join("");
+}
+
+function refrescarControles(){
+  P.forEach(x=>{
+    const el=document.getElementById("ctrl-"+x.id);
+    if(el)el.innerHTML=ctrlCardHtml(x.id);
+  });
 }
 
 function abrirProd(id){
@@ -287,6 +324,7 @@ function add(id,c){
   const x=P.find(i=>i.id===id); if(!x)return;
   cart[id]={producto:x,cantidad:(cart[id]?cart[id].cantidad:0)+c};
   actAll();
+  mostrarAviso("Agregado al pedido ✓");
 }
 
 function chgC(id,d){
@@ -306,12 +344,14 @@ function actAll(){
   const items=Object.values(cart);
   const cnt=items.reduce((a,b)=>a+b.cantidad,0);
   const tot=items.reduce((a,b)=>a+b.cantidad*b.producto.precio,0);
-  document.getElementById("b-cnt").textContent=`${cnt} artículo${cnt===1?"":"s"} seleccionado${cnt===1?"":"s"}`;
   document.getElementById("b-tot").textContent="$"+tot.toFixed(2);
   document.getElementById("c-cnt").textContent=`${cnt} artículo${cnt===1?"":"s"}`;
   document.getElementById("c-tot").textContent="$"+tot.toFixed(2);
-  document.getElementById("top-c").textContent=cnt;
-  document.getElementById("bar-c").textContent=cnt;
+  const badge=document.getElementById("top-c");
+  badge.textContent=cnt;
+  badge.classList.toggle("show",cnt>0);
+  document.getElementById("sum-bar").classList.toggle("show",cnt>0);
+  refrescarControles();
   actEst();
   document.getElementById("c-list").innerHTML=items.length?items.map(e=>`
     <div class="citem">
