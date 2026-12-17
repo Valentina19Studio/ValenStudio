@@ -57,9 +57,16 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:#fff;border:1.5px solid var(--bor);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.imgbox{height:155px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.78rem;font-weight:700;border-radius:10px;overflow:hidden}
-.imgbox img{width:100%;height:100%;object-fit:contain;border-radius:8px}
-#mp .imgbox{height:280px;padding:10px}
+.imgbox{position:relative;height:165px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.78rem;font-weight:700;border-radius:10px;overflow:hidden;touch-action:pan-y}
+.imgbox img{width:100%;height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
+#mp .imgbox{height:290px;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:rgba(36,12,76,.72);color:#fff;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#mp .nav-arrow{width:34px;height:34px;font-size:1.15rem}
+.nav-arrow.prev{left:6px}
+.nav-arrow.next{right:6px}
+.dots-bar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:5px;background:rgba(36,12,76,.55);padding:4px 7px;border-radius:99px;z-index:3}
+.dot-i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);border:none;padding:0;cursor:pointer}
+.dot-i.act{background:#fff;transform:scale(1.2)}
 .cbody{padding:10px;display:flex;flex-direction:column;gap:4px}
 .cat{font-size:.68rem;font-weight:800;color:var(--lila);text-transform:uppercase}
 .mod{font-weight:800;font-size:.92rem}
@@ -245,40 +252,89 @@ textarea.inp{min-height:76px;resize:vertical}
 const WA="584120801073";
 const LOGO_URL="V.png";
 const P=[
- [1,"Forro MagSafe","iPhone 13/14","Rojo",8,"IMG_9002.jpeg"],
- [2,"Forro MagSafe","iPhone 13 Pro Max","Azul",8,"IMG_9023.jpeg"],
- [3,"Forro MagSafe","iPhone 14 Pro Max","Negro",8,"IMG_9028.jpeg"],
- [4,"Forro MagSafe","iPhone 13","Natural Titanium",8,"IMG_9008.jpeg"],
- [5,"Forro MagSafe","iPhone 15","Sand Pink",8,"IMG_9017.jpeg"],
- [6,"Forro MagSafe","iPhone 15 Pro Max","Rojo",8,"IMG_9034.jpeg"],
- [7,"Forro MagSafe","iPhone 15 Pro Max","Blanco",8,"IMG_9037.jpeg"],
- [8,"Forro MagSafe","iPhone 16","Blanco",8,"IMG_9040.jpeg"],
- [9,"Forro MagSafe Delgado","iPhone 13/14","Negro",8,"NOMBRE_DE_LA_FOTO_NEGRA.jpeg"],
- [10,"Forro MagSafe Delgado","iPhone 13/14","Blanco",8,"IMG_9044.jpeg"],
- [11,"Forro MagSafe Delgado","iPhone 13 Pro Max","Navy Blue",8,""],
- [12,"Forro MagSafe Delgado","iPhone 14 Pro Max","Navy Blue",8,""],
- [13,"Forro MagSafe Delgado","iPhone 14 Pro Max","Blanco",8,""],
- [14,"Forro MagSafe Delgado","iPhone 15","Negro",8,""],
- [15,"Forro MagSafe Delgado","iPhone 15","Naranja",8,""],
- [16,"Forro MagSafe Delgado","iPhone 15 Pro Max","Naranja",8,""],
- [17,"Forro MagSafe Delgado","iPhone 15 Pro Max","Negro",8,""],
- [18,"Forro MagSafe Delgado","iPhone 16 Pro Max","Blanco",8,""],
- [19,"Silicone Case","iPhone 14 Pro Max","Navy Blue",6,""],
- [20,"Silicone Case","iPhone 14 Pro Max","Verde Manzana",6,""],
- [21,"Silicone Case","iPhone 15","Naranja",6,""],
- [22,"Silicone Case","iPhone 15 Pro Max","Fucsia",6,""],
- [23,"Silicone Case","iPhone 15 Pro Max","Naranja",6,""],
- [24,"Silicone Case","iPhone 16","Rojo Vino",6,""],
- [25,"Silicone Case","iPhone 16 Pro Max","Negro",6,""],
- [26,"Silicone Case","iPhone 17 Pro Max","Azul Oscuro",6,""],
- [27,"Silicone Case","iPhone 17 Pro Max","Negro",6,""],
- [28,"Silicone Case","iPhone 17 Pro Max","Beige",6,""],
- [29,"Cables","Cable USB C - Lightning","Estándar",5,""],
- [30,"Cables","Cable USB C - USB C","Estándar",6,""]
-].map(([id,categoria,modelo,color,precio,foto])=>({id,categoria,modelo,color,precio,foto,descripcion:`${categoria} para ${modelo}, color ${color}.`}));
+ [1,"Forro MagSafe","iPhone 13/14","Rojo",8,["IMG_9002.jpeg","IMG_9003.jpeg","IMG_9004.jpeg"]],
+ [2,"Forro MagSafe","iPhone 13 Pro Max","Azul",8,["IMG_9023.jpeg","IMG_9024.jpeg","IMG_9026.jpeg"]],
+ [3,"Forro MagSafe","iPhone 14 Pro Max","Negro",8,["IMG_9028.jpeg","IMG_9031.jpeg","IMG_9032.jpeg"]],
+ [4,"Forro MagSafe","iPhone 13","Natural Titanium",8,["IMG_9008.jpeg","IMG_9009.jpeg","IMG_9010.jpeg"]],
+ [5,"Forro MagSafe","iPhone 15","Sand Pink",8,["IMG_9017.jpeg","IMG_9019.jpeg","IMG_9020.jpeg"]],
+ [6,"Forro MagSafe","iPhone 15 Pro Max","Rojo",8,["IMG_9034.jpeg","IMG_9035.jpeg","IMG_9036.jpeg"]],
+ [7,"Forro MagSafe","iPhone 15 Pro Max","Blanco",8,["IMG_9037.jpeg","IMG_9038.jpeg","IMG_9039.jpeg"]],
+ [8,"Forro MagSafe","iPhone 16","Blanco",8,["IMG_9040.jpeg","IMG_9041.jpeg","IMG_9043.jpeg"]],
+ [9,"Forro MagSafe Delgado","iPhone 13/14","Negro",8,["NOMBRE_DE_LA_FOTO_NEGRA_1.jpeg","NOMBRE_DE_LA_FOTO_NEGRA_2.jpeg","NOMBRE_DE_LA_FOTO_NEGRA_3.jpeg"]],
+ [10,"Forro MagSafe Delgado","iPhone 13/14","Blanco",8,["IMG_9044.jpeg","IMG_9045.jpeg","IMG_9046.jpeg"]],
+ [11,"Forro MagSafe Delgado","iPhone 13 Pro Max","Navy Blue",8,[]],
+ [12,"Forro MagSafe Delgado","iPhone 14 Pro Max","Navy Blue",8,[]],
+ [13,"Forro MagSafe Delgado","iPhone 14 Pro Max","Blanco",8,[]],
+ [14,"Forro MagSafe Delgado","iPhone 15","Negro",8,[]],
+ [15,"Forro MagSafe Delgado","iPhone 15","Naranja",8,[]],
+ [16,"Forro MagSafe Delgado","iPhone 15 Pro Max","Naranja",8,[]],
+ [17,"Forro MagSafe Delgado","iPhone 15 Pro Max","Negro",8,[]],
+ [18,"Forro MagSafe Delgado","iPhone 16 Pro Max","Blanco",8,[]],
+ [19,"Silicone Case","iPhone 14 Pro Max","Navy Blue",6,[]],
+ [20,"Silicone Case","iPhone 14 Pro Max","Verde Manzana",6,[]],
+ [21,"Silicone Case","iPhone 15","Naranja",6,[]],
+ [22,"Silicone Case","iPhone 15 Pro Max","Fucsia",6,[]],
+ [23,"Silicone Case","iPhone 15 Pro Max","Naranja",6,[]],
+ [24,"Silicone Case","iPhone 16","Rojo Vino",6,[]],
+ [25,"Silicone Case","iPhone 16 Pro Max","Negro",6,[]],
+ [26,"Silicone Case","iPhone 17 Pro Max","Azul Oscuro",6,[]],
+ [27,"Silicone Case","iPhone 17 Pro Max","Negro",6,[]],
+ [28,"Silicone Case","iPhone 17 Pro Max","Beige",6,[]],
+ [29,"Cables","Cable USB C - Lightning","Estándar",5,[]],
+ [30,"Cables","Cable USB C - USB C","Estándar",6,[]]
+].map(([id,categoria,modelo,color,precio,fotos])=>({id,categoria,modelo,color,precio,fotos:Array.isArray(fotos)?fotos.filter(Boolean):(fotos?[fotos]:[]),descripcion:`${categoria} para ${modelo}, color ${color}.`}));
 
 let cat="Todos",q="",pid=null,qty=1,toastTimer=null;
 const cart={};
+const slideIdx={};
+
+function getFotos(x){return x.fotos&&x.fotos.length?x.fotos:[]}
+function getFotoAct(x){
+  const fs=getFotos(x);
+  if(!fs.length)return"";
+  const idx=((slideIdx[x.id]||0)%fs.length+fs.length)%fs.length;
+  return fs[idx];
+}
+function cambiarFoto(id,dir,ev){
+  if(ev)ev.stopPropagation();
+  const x=P.find(i=>i.id===id);
+  if(!x)return;
+  const fs=getFotos(x);
+  if(fs.length<2)return;
+  slideIdx[id]=((slideIdx[id]||0)+dir+fs.length)%fs.length;
+  if(pid===id)pintarModalFoto(x);
+  const cardBox=document.querySelector(`#card-${id} .imgbox`);
+  if(cardBox)cardBox.innerHTML=galHtml(x,false);
+}
+function irFoto(id,idx,ev){
+  if(ev)ev.stopPropagation();
+  const x=P.find(i=>i.id===id);
+  if(!x)return;
+  slideIdx[id]=idx;
+  if(pid===id)pintarModalFoto(x);
+  const cardBox=document.querySelector(`#card-${id} .imgbox`);
+  if(cardBox)cardBox.innerHTML=galHtml(x,false);
+}
+
+function galHtml(x,enModal){
+  const fs=getFotos(x);
+  if(!fs.length)return`${x.categoria}<br>${x.color}`;
+  const idx=((slideIdx[x.id]||0)%fs.length+fs.length)%fs.length;
+  const src=fs[idx];
+  const controls=fs.length>1?`
+    <button class="nav-arrow prev" type="button" aria-label="Foto anterior" onclick="cambiarFoto(${x.id},-1,event)">‹</button>
+    <button class="nav-arrow next" type="button" aria-label="Foto siguiente" onclick="cambiarFoto(${x.id},1,event)">›</button>
+    <div class="dots-bar" onclick="event.stopPropagation()">
+      ${fs.map((_,i)=>`<button class="dot-i ${i===idx?"act":""}" type="button" aria-label="Foto ${i+1}" onclick="irFoto(${x.id},${i},event)"></button>`).join("")}
+    </div>`:"";
+  return`<img src="${src}" alt="${x.modelo} - ${x.color} (${idx+1}/${fs.length})">${controls}`;
+}
+
+function pintarModalFoto(x){
+  const el=document.getElementById("p-img");
+  const fs=getFotos(x);
+  el.innerHTML=fs.length?galHtml(x,true):"Foto disponible próximamente";
+}
 
 function aplicarLogo(){
   if(!LOGO_URL)return;
@@ -327,7 +383,8 @@ function volarAlCarrito(id){
   fly.style.top=r1.top+"px";
   fly.style.width=r1.width+"px";
   fly.style.height=r1.height+"px";
-  fly.innerHTML=box.innerHTML;
+  const img=box.querySelector("img");
+  fly.innerHTML=img?`<img src="${img.src}">`:box.innerHTML;
   document.body.appendChild(fly);
   requestAnimationFrame(()=>{
     fly.style.left=(r2.left+r2.width/2-18)+"px";
@@ -354,7 +411,7 @@ function render(){
   const list=P.filter(x=>(cat==="Todos"||x.categoria===cat)&&(!q||`${x.modelo} ${x.color} ${x.categoria}`.toLowerCase().includes(q)));
   grid.innerHTML=list.map(x=>`
     <article class="card" id="card-${x.id}" onclick="abrirProd(${x.id})">
-      <div class="imgbox">${x.foto?`<img src="${x.foto}">`:`${x.categoria}<br>${x.color}`}</div>
+      <div class="imgbox">${galHtml(x,false)}</div>
       <div class="cbody">
         <div class="cat">${x.categoria}</div>
         <div class="mod">${x.modelo}</div>
@@ -380,7 +437,7 @@ function abrirProd(id){
   document.getElementById("p-col").textContent="Color: "+x.color;
   document.getElementById("p-pre").textContent="$"+x.precio.toFixed(2);
   document.getElementById("p-des").textContent=x.descripcion;
-  document.getElementById("p-img").innerHTML=x.foto?`<img src="${x.foto}">`:"Foto disponible próximamente";
+  pintarModalFoto(x);
   actEst(); mp.classList.add("open");
 }
 
@@ -420,9 +477,11 @@ function actAll(){
   document.getElementById("sum-bar").classList.toggle("show",cnt>0);
   refrescarControles();
   actEst();
-  document.getElementById("c-list").innerHTML=items.length?items.map(e=>`
+  document.getElementById("c-list").innerHTML=items.length?items.map(e=>{
+    const f=getFotoAct(e.producto);
+    return`
     <div class="citem">
-      <div class="c-thumb">${e.producto.foto?`<img src="${e.producto.foto}">`:`${e.producto.categoria.split(" ")[0]}<br>${e.producto.color.split(" ")[0]}`}</div>
+      <div class="c-thumb">${f?`<img src="${f}">`:`${e.producto.categoria.split(" ")[0]}<br>${e.producto.color.split(" ")[0]}`}</div>
       <div class="c-info">
         <div class="c-top">
           <div>
@@ -441,7 +500,7 @@ function actAll(){
           <button class="del-link" type="button" onclick="chgC(${e.producto.id},-${e.cantidad})">Eliminar</button>
         </div>
       </div>
-    </div>`).join(""):`<div class="col" style="text-align:center;padding:16px">Tu carrito está vacío.</div>`;
+    </div>`}).join(""):`<div class="col" style="text-align:center;padding:16px">Tu carrito está vacío.</div>`;
 }
 
 function abrirCart(){actAll();mc.classList.add("open")}
@@ -462,6 +521,30 @@ function wa(){
 
 fils.onclick=e=>{const b=e.target.closest(".fbtn");if(!b)return;fils.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");cat=b.dataset.c;render()};
 bus.oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+
+let touchStartX=0,touchStartId=null,touchInModal=false;
+document.addEventListener("touchstart",e=>{
+  const box=e.target.closest(".imgbox");
+  if(!box)return;
+  touchStartX=e.changedTouches[0].clientX;
+  touchInModal=Boolean(e.target.closest("#mp"));
+  if(touchInModal){
+    touchStartId=pid;
+  }else{
+    const card=e.target.closest(".card");
+    touchStartId=card?Number(card.id.replace("card-","")):null;
+  }
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+  if(!touchStartId)return;
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>35){
+    cambiarFoto(touchStartId,dx<0?1:-1,e);
+  }
+  touchStartId=null;
+  touchInModal=false;
+},{passive:true});
 
 aplicarLogo();carga();render();actAll();
 </script>
