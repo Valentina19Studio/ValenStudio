@@ -260,7 +260,7 @@ const P=[
  [6,"Forro MagSafe","iPhone 15 Pro Max","Rojo",8,["IMG_9034.jpeg","IMG_9035.jpeg","IMG_9036.jpeg"]],
  [7,"Forro MagSafe","iPhone 15 Pro Max","Blanco",8,["IMG_9037.jpeg","IMG_9038.jpeg","IMG_9039.jpeg"]],
  [8,"Forro MagSafe","iPhone 16","Blanco",8,["IMG_9040.jpeg","IMG_9041.jpeg","IMG_9043.jpeg"]],
- [9,"Forro MagSafe Delgado","iPhone 13/14","Negro",8,["NOMBRE_DE_LA_FOTO_NEGRA_1.jpeg","NOMBRE_DE_LA_FOTO_NEGRA_2.jpeg","NOMBRE_DE_LA_FOTO_NEGRA_3.jpeg"]],
+ [9,"Forro MagSafe Delgado","iPhone 13/14","Negro",8,["IMG_9047.jpeg","IMG_9048.jpeg","IMG_9049.jpeg"]],
  [10,"Forro MagSafe Delgado","iPhone 13/14","Blanco",8,["IMG_9044.jpeg","IMG_9045.jpeg","IMG_9046.jpeg"]],
  [11,"Forro MagSafe Delgado","iPhone 13 Pro Max","Navy Blue",8,[]],
  [12,"Forro MagSafe Delgado","iPhone 14 Pro Max","Navy Blue",8,[]],
@@ -282,7 +282,11 @@ const P=[
  [28,"Silicone Case","iPhone 17 Pro Max","Beige",6,[]],
  [29,"Cables","Cable USB C - Lightning","Estándar",5,[]],
  [30,"Cables","Cable USB C - USB C","Estándar",6,[]]
-].map(([id,categoria,modelo,color,precio,fotos])=>({id,categoria,modelo,color,precio,fotos:Array.isArray(fotos)?fotos.filter(Boolean):(fotos?[fotos]:[]),descripcion:`${categoria} para ${modelo}, color ${color}.`}));
+].map(([id,categoria,modelo,color,precio,fotos])=>({
+  id,categoria,modelo,color,precio,
+  fotos:Array.isArray(fotos)?fotos.filter(Boolean):(fotos?[fotos]:[]),
+  descripcion:`${categoria} para ${modelo}, color ${color}.`
+}));
 
 let cat="Todos",q="",pid=null,qty=1,toastTimer=null;
 const cart={};
