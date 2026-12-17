@@ -57,8 +57,9 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:#fff;border:1.5px solid var(--bor);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.imgbox{height:110px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.78rem;font-weight:700}
-.imgbox img{width:100%;height:100%;object-fit:cover}
+.imgbox{height:155px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.78rem;font-weight:700;border-radius:10px;overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+#mp .imgbox{height:280px;padding:10px}
 .cbody{padding:10px;display:flex;flex-direction:column;gap:4px}
 .cat{font-size:.68rem;font-weight:800;color:var(--lila);text-transform:uppercase}
 .mod{font-weight:800;font-size:.92rem}
@@ -69,7 +70,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .c-step button{width:28px;height:28px;border:none;border-radius:7px;background:transparent;color:var(--osc);font-weight:800;font-size:1rem}
 .c-step span{font-weight:800;font-size:.92rem;color:var(--osc)}
 .fly-thumb{position:fixed;z-index:80;pointer-events:none;border-radius:10px;border:2px solid #fff;box-shadow:0 12px 24px rgba(0,0,0,.28);background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;text-align:center;overflow:hidden;transition:all .55s cubic-bezier(.22,.9,.36,1)}
-.fly-thumb img{width:100%;height:100%;object-fit:cover}
+.fly-thumb img{width:100%;height:100%;object-fit:contain}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:rgba(36,12,76,.96);color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .sum-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(36,12,76,.97);color:#fff;border-radius:14px;padding:13px 15px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:28;box-shadow:0 10px 24px rgba(36,12,76,.3)}
@@ -90,7 +91,7 @@ header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;positio
 .btn-w{background:#25d366;color:#fff;border:none;border-radius:12px;padding:13px 16px;font-weight:800;font-size:.96rem;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-shadow:0 6px 16px rgba(37,211,102,.28)}
 .citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9}
 .c-thumb{width:58px;height:58px;border-radius:10px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-align:center;flex-shrink:0;overflow:hidden}
-.c-thumb img{width:100%;height:100%;object-fit:cover}
+.c-thumb img{width:100%;height:100%;object-fit:contain}
 .c-info{flex:1;display:flex;flex-direction:column;gap:4px}
 .c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .c-sub{font-size:.8rem;color:#16a34a;font-weight:700}
