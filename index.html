@@ -1,371 +1,557 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valen | Catálogo</title>
-  <style>
-    :root {
-      --lila-fondo: #f5effa;
-      --lila-claro: #e7d9f5;
-      --lila-principal: #8b5cf6;
-      --lila-oscuro: #5b21b6;
-      --texto: #241936;
-      --texto-suave: #63557a;
-      --blanco: #ffffff;
-      --borde: #dfd0f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--lila-fondo);
-      color: var(--texto);
-      padding: 20px 14px 50px;
-    }
-
-    header {
-      max-width: 1080px;
-      margin: 0 auto 20px;
-      background: linear-gradient(135deg, var(--lila-oscuro), var(--lila-principal));
-      color: var(--blanco);
-      padding: 24px 20px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(91, 33, 182, 0.16);
-    }
-
-    header h1 {
-      font-size: 1.9rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.92;
-    }
-
-    .filtros {
-      max-width: 1080px;
-      margin: 0 auto 22px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .btn-filtro {
-      border: 1.5px solid var(--borde);
-      background: var(--blanco);
-      color: var(--lila-oscuro);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn-filtro.activo,
-    .btn-filtro:hover {
-      background: var(--lila-principal);
-      color: var(--blanco);
-      border-color: var(--lila-principal);
-    }
-
-    .grid {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 6px 18px rgba(91, 33, 182, 0.06);
-    }
-
-    .galeria {
-      position: relative;
-      background: var(--lila-claro);
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-    }
-
-    .galeria img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .controles-foto {
-      position: absolute;
-      inset: auto 10px 10px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-foto {
-      background: rgba(36, 25, 54, 0.72);
-      color: var(--blanco);
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .indicador {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--lila-oscuro);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .info {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .etiqueta {
-      align-self: flex-start;
-      background: var(--lila-claro);
-      color: var(--lila-oscuro);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .titulo {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--texto);
-    }
-
-    .detalle {
-      font-size: 0.88rem;
-      color: var(--texto-suave);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valen Studio</title>
+<style>
+:root{--osc:#240c4c;--med:#4c1d95;--lila:#7c3aed;--suave:#e9d5ff;--cla:#f3e8ff;--bor:#ddd6fe;--txt:#1e1b4b;--fon:#faf7ff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--fon);color:var(--txt);padding-bottom:84px}
+#pre{position:fixed;inset:0;background:radial-gradient(circle at top,var(--med),var(--osc));color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:42px 24px 36px;z-index:99;transition:opacity .35s,visibility .35s}
+#pre.out{opacity:0;visibility:hidden;pointer-events:none}
+.pre-top{height:24px}
+.pre-mid{display:flex;align-items:center;justify-content:center;position:relative;width:154px;height:154px;margin:auto}
+.ring-dash{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(233,213,255,.45);animation:spinSlow 9s linear infinite}
+.ring-arc{position:absolute;inset:0;border-radius:50%;border:2.5px solid transparent;border-top-color:var(--suave);border-right-color:rgba(233,213,255,.55);animation:spinFast 1.35s linear infinite}
+.logo-box{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:900;font-size:1.35rem;letter-spacing:1px;color:var(--suave);background:#d8b4fe}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinFast{to{transform:rotate(360deg)}}
+.pre-bot{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.track{height:2px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--suave);transition:width .14s}
+.pct{text-align:right;font-style:italic;font-weight:700;font-size:1.05rem;color:var(--suave)}
+header{background:#fff;border-bottom:1.5px solid var(--bor);padding:12px;position:sticky;top:0;z-index:20}
+.top{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand-w{display:flex;align-items:center;gap:8px}
+.brand-ico{width:36px;height:36px;border-radius:50%;background:var(--cla);border:1.5px solid var(--bor);color:var(--osc);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.82rem;overflow:hidden}
+.brand-ico img{width:100%;height:100%;object-fit:cover}
+.brand{font-weight:900;font-size:1.12rem;color:var(--osc)}
+.top-r{display:flex;align-items:center;gap:8px}
+.cart-cir{position:relative;width:40px;height:40px;border-radius:50%;background:var(--osc);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.badge-n{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--lila);color:#fff;font-size:.7rem;font-weight:800;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.badge-n.show{display:flex}
+.bus{width:100%;max-width:960px;display:block;margin:8px auto 0;padding:9px 12px;border:1.5px solid var(--bor);border-radius:10px;background:var(--fon)}
+.hero{max-width:960px;margin:12px auto 0;padding:0 12px}
+.hero-box{background:linear-gradient(150deg,#2e1065 0%,#5b21b6 55%,#7c3aed 100%);color:#fff;border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 24px rgba(76,29,149,.18)}
+.tag-pill{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:99px;padding:5px 11px;font-size:.7rem;font-weight:800;letter-spacing:.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399}
+.hero-box h1{font-size:1.85rem;line-height:1.08;font-weight:900}
+.hero-box h1 span{display:block;font-style:italic;font-weight:500;color:var(--suave)}
+.hero-sub{font-size:.9rem;line-height:1.4;color:#f5f3ff}
+.hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.b-w{background:#fff;color:var(--osc);border:none;border-radius:11px;padding:10px 12px;font-weight:800;font-size:.86rem}
+.b-o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:11px;padding:10px 12px;font-weight:700;font-size:.86rem}
+.social-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:2px}
+.social-lbl{font-size:.82rem;color:var(--suave);font-weight:600;margin-right:2px}
+.ig-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.ch-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:.8rem;font-weight:700}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.76rem;color:var(--suave);border-top:1px solid rgba(255,255,255,.16);padding-top:9px}
+.cinta{margin-top:12px;background:var(--lila);color:#fff;padding:8px 12px;font-size:.74rem;font-weight:800;text-align:center;white-space:nowrap;overflow-x:auto}
+.wrap{max-width:960px;margin:12px auto 0;padding:0 12px}
+.fils{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.fbtn{border:1.5px solid var(--bor);background:#fff;color:var(--osc);padding:6px 12px;border-radius:99px;font-weight:700;font-size:.82rem;white-space:nowrap}
+.fbtn.act{background:var(--osc);color:#fff;border-color:var(--osc)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:#fff;border:1.5px solid var(--bor);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.imgbox{position:relative;height:165px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-size:.78rem;font-weight:700;border-radius:10px;overflow:hidden;touch-action:pan-y}
+.imgbox img{width:100%;height:100%;object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
+#mp .imgbox{height:290px;padding:10px}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:rgba(36,12,76,.72);color:#fff;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+#mp .nav-arrow{width:34px;height:34px;font-size:1.15rem}
+.nav-arrow.prev{left:6px}
+.nav-arrow.next{right:6px}
+.dots-bar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:5px;background:rgba(36,12,76,.55);padding:4px 7px;border-radius:99px;z-index:3}
+.dot-i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);border:none;padding:0;cursor:pointer}
+.dot-i.act{background:#fff;transform:scale(1.2)}
+.cbody{padding:10px;display:flex;flex-direction:column;gap:4px}
+.cat{font-size:.68rem;font-weight:800;color:var(--lila);text-transform:uppercase}
+.mod{font-weight:800;font-size:.92rem}
+.col{font-size:.8rem;color:#4b5563}
+.pre{font-weight:900;color:#15803d;margin-top:2px}
+.add{margin-top:6px;width:100%;background:var(--osc);color:#fff;border:none;border-radius:9px;padding:8px;font-weight:700}
+.c-step{margin-top:6px;display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--lila);border-radius:10px;padding:3px 6px;background:#fff}
+.c-step button{width:28px;height:28px;border:none;border-radius:7px;background:transparent;color:var(--osc);font-weight:800;font-size:1rem}
+.c-step span{font-weight:800;font-size:.92rem;color:var(--osc)}
+.fly-thumb{position:fixed;z-index:80;pointer-events:none;border-radius:10px;border:2px solid #fff;box-shadow:0 12px 24px rgba(0,0,0,.28);background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;text-align:center;overflow:hidden;transition:all .55s cubic-bezier(.22,.9,.36,1)}
+.fly-thumb img{width:100%;height:100%;object-fit:contain}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);background:rgba(36,12,76,.96);color:#fff;padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sum-bar{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(36,12,76,.97);color:#fff;border-radius:14px;padding:13px 15px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:28;box-shadow:0 10px 24px rgba(36,12,76,.3)}
+.sum-bar.show{display:flex}
+.sum-bar.has-wa{right:76px}
+.wa-f{position:fixed;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(21,128,61,.35);z-index:30;animation:pulseWa 2s infinite}
+@keyframes pulseWa{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(37,211,102,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.modal{position:fixed;inset:0;background:rgba(30,27,75,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.close-x{width:34px;height:34px;border-radius:50%;border:none;background:#f3f4f6;color:#111827;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qty{display:inline-flex;align-items:center;justify-content:space-between;min-width:96px;border:1.5px solid var(--lila);border-radius:10px;padding:3px 6px;background:#fff}
+.qty button{width:24px;height:24px;border:none;border-radius:6px;background:transparent;color:var(--osc);font-weight:800;font-size:1rem}
+.qty span{font-weight:800;font-size:.9rem;color:var(--osc);padding:0 6px}
+.btn-s{background:var(--cla);color:var(--osc);border:1px solid var(--bor);border-radius:9px;padding:8px 11px;font-weight:700}
+.btn-p{background:var(--lila);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:800;flex:1}
+.btn-w{background:#25d366;color:#fff;border:none;border-radius:12px;padding:13px 16px;font-weight:800;font-size:.96rem;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f1f5f9}
+.c-thumb{width:58px;height:58px;border-radius:10px;background:var(--cla);color:var(--osc);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;text-align:center;flex-shrink:0;overflow:hidden}
+.c-thumb img{width:100%;height:100%;object-fit:contain}
+.c-info{flex:1;display:flex;flex-direction:column;gap:4px}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.c-sub{font-size:.8rem;color:#16a34a;font-weight:700}
+.c-bot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.del-link{background:none;border:none;color:#ef4444;font-size:.8rem;font-weight:700;cursor:pointer}
+.note-card{background:#fff;border:1.5px solid #e9d5ff;border-left:4px solid var(--lila);border-radius:12px;padding:12px 14px;font-size:.82rem;color:#4b5563;line-height:1.35}
+.note-tag{display:inline-block;background:var(--osc);color:#fff;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:6px;margin-bottom:6px;letter-spacing:.4px}
+.inp{width:100%;border:1.5px solid #e5e7eb;border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--txt);background:#fff}
+.inp:focus{outline:none;border-color:var(--lila)}
+textarea.inp{min-height:76px;resize:vertical}
+.vaciar-link{background:none;border:none;color:#6b7280;font-size:.84rem;text-decoration:underline;align-self:center;padding:4px;cursor:pointer}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Valen</h1>
-    <p>Catálogo de forros, cables y cargadores</p>
-  </header>
+<div id="pre">
+  <div class="pre-top"></div>
+  <div class="pre-mid">
+    <div class="ring-dash"></div>
+    <div class="ring-arc"></div>
+    <div class="logo-box" id="pre-logo">VS</div>
+  </div>
+  <div class="pre-bot">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+</div>
 
-  <nav class="filtros" id="filtros"></nav>
-  <main class="grid" id="catalogo"></main>
+<header>
+  <div class="top">
+    <div class="brand-w">
+      <div class="brand-ico" id="top-logo">VS</div>
+      <div class="brand">Valen Studio</div>
+    </div>
+    <div class="top-r">
+      <button class="btn-s" type="button" onclick="ir()">Catálogo</button>
+      <button class="cart-cir" id="top-cart-btn" type="button" onclick="abrirCart()" aria-label="Ver pedido">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/>
+        </svg>
+        <span class="badge-n" id="top-c">0</span>
+      </button>
+    </div>
+  </div>
+  <input id="bus" class="bus" type="search" placeholder="Buscar modelo o color...">
+</header>
 
-  <script>
-    const productos = [
-      {
-        id: 11,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 13 Pro Max",
-        color: "Navy Blue",
-        fotos: ["IMG_9065.jpeg", "IMG_9066.jpeg", "IMG_9067.jpeg"]
-      },
-      {
-        id: 12,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 14 Pro Max",
-        color: "Navy Blue",
-        fotos: ["IMG_9068.jpeg", "IMG_9069.jpeg", "IMG_9070.jpeg"]
-      },
-      {
-        id: 13,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 14 Pro Max",
-        color: "Blanco / Transparente",
-        fotos: ["IMG_9071.jpeg", "IMG_9072.jpeg", "IMG_9073.jpeg"]
-      },
-      {
-        id: 16,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 15 Pro Max",
-        color: "Naranja (Cosmic Orange)",
-        fotos: ["IMG_9079.jpeg", "IMG_9080.jpeg", "IMG_9081.jpeg"]
-      },
-      {
-        id: 17,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 15 Pro Max",
-        color: "Negro (aro blanco)",
-        fotos: ["IMG_9075.jpeg", "IMG_9076.jpeg", "IMG_9077.jpeg"]
-      },
-      {
-        id: 18,
-        categoria: "MagSafe Delgado",
-        nombre: "Forro MagSafe Delgado — iPhone 15 Pro Max",
-        color: "Blanco / Transparente",
-        fotos: ["IMG_9082.jpeg", "IMG_9083.jpeg", "IMG_9084.jpeg"]
-      },
-      {
-        id: 19,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 15",
-        color: "Naranja",
-        fotos: ["IMG_9093.jpeg", "IMG_9094.jpeg", "IMG_9095.jpeg"]
-      },
-      {
-        id: 20,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 16",
-        color: "Rojo / Vinotinto",
-        fotos: ["IMG_9096.jpeg", "IMG_9097.jpeg", "IMG_9098.jpeg"]
-      },
-      {
-        id: 21,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 14 Pro Max",
-        color: "Negro",
-        fotos: ["IMG_9099.jpeg", "IMG_9100.jpeg", "IMG_9101.jpeg"]
-      },
-      {
-        id: 22,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 14 Pro Max",
-        color: "Verde lima / Neón",
-        fotos: ["IMG_9102.jpeg", "IMG_9103.jpeg", "IMG_9104.jpeg"]
-      },
-      {
-        id: 23,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 15 Pro Max",
-        color: "Fucsia / Rosa intenso",
-        fotos: ["IMG_9105.jpeg", "IMG_9106.jpeg", "IMG_9107.jpeg"]
-      },
-      {
-        id: 24,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 15 Pro Max",
-        color: "Naranja",
-        fotos: ["IMG_9108.jpeg", "IMG_9109.jpeg", "IMG_9110.jpeg"]
-      },
-      {
-        id: 25,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 16 Pro Max",
-        color: "Negro",
-        fotos: ["IMG_9111.jpeg", "IMG_9112.jpeg", "IMG_9113.jpeg"]
-      },
-      {
-        id: 26,
-        categoria: "Silicone Case",
-        nombre: "Silicone Case — iPhone 17 Pro Max",
-        color: "Beige / Arena",
-        fotos: ["IMG_9115.jpeg", "IMG_9116.jpeg", "IMG_9117.jpeg"]
-      },
-      {
-        id: 27,
-        categoria: "Cables",
-        nombre: "Cable USB-C a USB-C (60W, 1m)",
-        color: "Blanco",
-        fotos: ["IMG_9118.jpeg", "IMG_9119.jpeg", "IMG_9120.jpeg"]
-      },
-      {
-        id: 28,
-        categoria: "Cables",
-        nombre: "Cable USB-C a Lightning (1m)",
-        color: "Blanco",
-        fotos: ["IMG_9121.jpeg", "IMG_9122.jpeg", "IMG_9123.jpeg"]
-      },
-      {
-        id: 29,
-        categoria: "Cargadores",
-        nombre: "Cubo Cargador USB-C (20W Power Adapter)",
-        color: "Blanco",
-        fotos: ["IMG_9124.jpeg", "IMG_9125.jpeg", "IMG_9126.jpeg"]
-      }
-    ];
+<section class="hero">
+  <div class="hero-box">
+    <div class="tag-pill"><span class="dot"></span> CATÁLOGO ONLINE • NUEVOS INGRESOS</div>
+    <h1>Lo último en <span>forros y cables</span></h1>
+    <p class="hero-sub">Forros MagSafe, MagSafe Delgado, Silicone Cases, cables y cargadores. Arma tu pedido y envíalo directo por WhatsApp.</p>
+    <div class="hero-btns">
+      <button class="b-w" type="button" onclick="ir()">Explorar catálogo ↓</button>
+      <button class="b-o" type="button" onclick="wa()">Escríbenos</button>
+    </div>
+    <div class="social-row">
+      <span class="social-lbl">Síguenos</span>
+      <a class="ig-btn" href="https://instagram.com/valen_studio.ve" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a class="ch-btn" href="https://whatsapp.com/channel/0029Vb9gnABJuyAM11eoXV1j" target="_blank" rel="noopener" aria-label="Canal de WhatsApp de Valen Studio">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+        </svg>
+        Canal WhatsApp ✨
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span>• 31 referencias</span>
+      <span>• 4 categorías</span>
+      <span>• Atención directa por WhatsApp</span>
+    </div>
+  </div>
+</section>
+<div class="cinta">FORRO MAGSAFE • MAGSAFE DELGADO • SILICONE CASE • CABLES Y CARGADORES</div>
 
-    const categorias = ["Todos", "MagSafe Delgado", "Silicone Case", "Cables", "Cargadores"];
-    let categoriaActiva = "Todos";
-    const indicesFoto = {};
+<section class="wrap" id="sec">
+  <div class="fils" id="fils">
+    <button class="fbtn act" data-c="Todos">Todos</button>
+    <button class="fbtn" data-c="Forro MagSafe">Forro MagSafe</button>
+    <button class="fbtn" data-c="Forro MagSafe Delgado">MagSafe Delgado</button>
+    <button class="fbtn" data-c="Silicone Case">Silicone Case</button>
+    <button class="fbtn" data-c="Cables">Cables</button>
+  </div>
+  <main class="grid" id="grid"></main>
+</section>
 
-    const filtrosEl = document.getElementById("filtros");
-    const catalogoEl = document.getElementById("catalogo");
+<div class="toast" id="toast">Agregado al carrito ✓</div>
 
-    function renderFiltros() {
-      filtrosEl.innerHTML = "";
-      categorias.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.className = "btn-filtro" + (cat === categoriaActiva ? " activo" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          categoriaActiva = cat;
-          renderFiltros();
-          renderCatalogo();
-        };
-        filtrosEl.appendChild(btn);
-      });
-    }
+<div class="sum-bar has-wa" id="sum-bar" onclick="abrirCart()">
+  <strong style="font-size:.92rem">Ver carrito</strong>
+  <strong id="b-tot" style="font-size:1.05rem;color:var(--suave)">$0.00</strong>
+</div>
 
-    function cambiarFoto(id, delta) {
-      const prod = productos.find((p) => p.id === id);
-      if (!prod) return;
-      const actual = indicesFoto[id] || 0;
-      const total = prod.fotos.length;
-      indicesFoto[id] = (actual + delta + total) % total;
-      renderCatalogo();
-    }
+<button class="wa-f" type="button" onclick="wa()" aria-label="WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+  </svg>
+</button>
 
-    function renderCatalogo() {
-      const filtrados =
-        categoriaActiva === "Todos"
-          ? productos
-          : productos.filter((p) => p.categoria === categoriaActiva);
+<div class="modal" id="mp">
+  <div class="box">
+    <div class="row"><span class="cat" id="p-cat"></span><button class="close-x" type="button" onclick="cerrar('mp')">✕</button></div>
+    <div class="imgbox" id="p-img">Foto disponible próximamente</div>
+    <h2 id="p-mod"></h2>
+    <div class="col" id="p-col"></div>
+    <div class="pre" id="p-pre"></div>
+    <p class="col" id="p-des"></p>
+    <div class="row">
+      <div class="qty">
+        <button type="button" onclick="chgQ(-1)">−</button>
+        <span id="q-val">1</span>
+        <button type="button" onclick="chgQ(1)">+</button>
+      </div>
+      <button class="btn-p" type="button" onclick="addSel()">🛒 Agregar</button>
+    </div>
+    <div class="col" id="p-est"></div>
+  </div>
+</div>
 
-      catalogoEl.innerHTML = filtrados
-        .map((prod) => {
-          const idx = indicesFoto[prod.id] || 0;
-          const fotoActual = prod.fotos[idx];
-          return `
-            <article class="card">
-              <div class="galeria">
-                <img src="${fotoActual}" alt="${prod.nombre} - ${prod.color}" loading="lazy" />
-                <div class="controles-foto">
-                  <button class="btn-foto" onclick="cambiarFoto(${prod.id}, -1)" aria-label="Foto anterior">‹</button>
-                  <span class="indicador">${idx + 1} / ${prod.fotos.length}</span>
-                  <button class="btn-foto" onclick="cambiarFoto(${prod.id}, 1)" aria-label="Foto siguiente">›</button>
-                </div>
-              </div>
-              <div class="info">
-                <span class="etiqueta">${prod.categoria}</span>
-                <h2 class="titulo">${prod.nombre}</h2>
-                <p class="detalle">Color: ${prod.color}</p>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
+<div class="modal" id="mc">
+  <div class="box">
+    <div class="row">
+      <h2 style="font-size:1.25rem;font-weight:900;color:#111827">Tu carrito</h2>
+      <button class="close-x" type="button" onclick="cerrar('mc')">✕</button>
+    </div>
+    <div id="c-list"></div>
+    <div class="note-card">
+      <div class="note-tag">VALEN STUDIO</div>
+      <div>Confirma disponibilidad y coordina tu entrega o envío directamente por WhatsApp al enviar el pedido.</div>
+    </div>
+    <div class="row" style="padding-top:2px">
+      <span style="font-size:.82rem;font-weight:800;color:#4b5563;letter-spacing:.3px">TOTAL</span>
+      <strong id="c-tot" style="font-size:1.3rem;color:#111827">$0.00</strong>
+    </div>
+    <input id="c-nom" class="inp" type="text" placeholder="Tu nombre *">
+    <textarea id="c-dir" class="inp" placeholder="Dirección, zona para el delivery o comentarios (opcional)"></textarea>
+    <button class="btn-w" type="button" onclick="wa()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.03 2a9.92 9.92 0 0 0-8.45 15.16L2.2 22l4.98-1.31A9.93 9.93 0 0 0 12.03 22h.01c5.51 0 9.98-4.47 9.98-9.98S17.55 2 12.03 2Zm5.82 14.17c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.37-.15-.19-1.18-1.57-1.18-3s.76-2.13 1.03-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+      </svg>
+      Pagar por WhatsApp
+    </button>
+    <button class="vaciar-link" type="button" onclick="vaciar()">Vaciar carrito</button>
+  </div>
+</div>
 
-    renderFiltros();
-    renderCatalogo();
-  </script>
+<script>
+const WA="584120801073";
+const LOGO_URL="V.png";
+const P=[
+ [1,"Forro MagSafe","iPhone 13/14","Rojo",8,["IMG_9002.jpeg","IMG_9003.jpeg","IMG_9004.jpeg"]],
+ [2,"Forro MagSafe","iPhone 13 Pro Max","Azul",8,["IMG_9023.jpeg","IMG_9024.jpeg","IMG_9026.jpeg"]],
+ [3,"Forro MagSafe","iPhone 14 Pro Max","Negro",8,["IMG_9028.jpeg","IMG_9031.jpeg","IMG_9032.jpeg"]],
+ [4,"Forro MagSafe","iPhone 13","Natural Titanium",8,["IMG_9008.jpeg","IMG_9009.jpeg","IMG_9010.jpeg"]],
+ [5,"Forro MagSafe","iPhone 15","Sand Pink",8,["IMG_9017.jpeg","IMG_9019.jpeg","IMG_9020.jpeg"]],
+ [6,"Forro MagSafe","iPhone 15 Pro Max","Rojo",8,["IMG_9034.jpeg","IMG_9035.jpeg","IMG_9036.jpeg"]],
+ [7,"Forro MagSafe","iPhone 15 Pro Max","Blanco",8,["IMG_9037.jpeg","IMG_9038.jpeg","IMG_9039.jpeg"]],
+ [8,"Forro MagSafe","iPhone 16","Blanco",8,["IMG_9040.jpeg","IMG_9041.jpeg","IMG_9043.jpeg"]],
+ [9,"Forro MagSafe Delgado","iPhone 13/14","Negro",8,["IMG_9047.jpeg","IMG_9048.jpeg","IMG_9049.jpeg"]],
+ [10,"Forro MagSafe Delgado","iPhone 13/14","Blanco",8,["IMG_9044.jpeg","IMG_9045.jpeg","IMG_9046.jpeg"]],
+ [11,"Forro MagSafe Delgado","iPhone 13 Pro Max","Navy Blue",8,["IMG_9065.jpeg","IMG_9066.jpeg","IMG_9067.jpeg"]],
+ [12,"Forro MagSafe Delgado","iPhone 14 Pro Max","Navy Blue",8,["IMG_9068.jpeg","IMG_9069.jpeg","IMG_9070.jpeg"]],
+ [13,"Forro MagSafe Delgado","iPhone 14 Pro Max","Blanco",8,["IMG_9071.jpeg","IMG_9072.jpeg","IMG_9073.jpeg"]],
+ [14,"Forro MagSafe Delgado","iPhone 15","Negro",8,[]],
+ [15,"Forro MagSafe Delgado","iPhone 15","Naranja",8,[]],
+ [16,"Forro MagSafe Delgado","iPhone 15 Pro Max","Naranja",8,["IMG_9079.jpeg","IMG_9080.jpeg","IMG_9081.jpeg"]],
+ [17,"Forro MagSafe Delgado","iPhone 15 Pro Max","Negro",8,["IMG_9075.jpeg","IMG_9076.jpeg","IMG_9077.jpeg"]],
+ [18,"Forro MagSafe Delgado","iPhone 16 Pro Max","Blanco",8,["IMG_9082.jpeg","IMG_9083.jpeg","IMG_9084.jpeg"]],
+ [19,"Silicone Case","iPhone 14 Pro Max","Negro",6,["IMG_9099.jpeg","IMG_9100.jpeg","IMG_9101.jpeg"]],
+ [20,"Silicone Case","iPhone 14 Pro Max","Verde Manzana",6,["IMG_9102.jpeg","IMG_9103.jpeg","IMG_9104.jpeg"]],
+ [21,"Silicone Case","iPhone 15","Naranja",6,["IMG_9093.jpeg","IMG_9094.jpeg","IMG_9095.jpeg"]],
+ [22,"Silicone Case","iPhone 15 Pro Max","Fucsia",6,["IMG_9105.jpeg","IMG_9106.jpeg","IMG_9107.jpeg"]],
+ [23,"Silicone Case","iPhone 15 Pro Max","Naranja",6,["IMG_9108.jpeg","IMG_9109.jpeg","IMG_9110.jpeg"]],
+ [24,"Silicone Case","iPhone 16","Rojo Vino",6,["IMG_9096.jpeg","IMG_9097.jpeg","IMG_9098.jpeg"]],
+ [25,"Silicone Case","iPhone 16 Pro Max","Negro",6,["IMG_9111.jpeg","IMG_9112.jpeg","IMG_9113.jpeg"]],
+ [26,"Silicone Case","iPhone 17 Pro Max","Azul Oscuro",6,[]],
+ [27,"Silicone Case","iPhone 17 Pro Max","Negro",6,[]],
+ [28,"Silicone Case","iPhone 17 Pro Max","Beige",6,["IMG_9115.jpeg","IMG_9116.jpeg","IMG_9117.jpeg"]],
+ [29,"Cables","Cable USB C - Lightning","Estándar",5,["IMG_9121.jpeg","IMG_9122.jpeg","IMG_9123.jpeg"]],
+ [30,"Cables","Cable USB C - USB C","Estándar",6,["IMG_9118.jpeg","IMG_9119.jpeg","IMG_9120.jpeg"]],
+ [31,"Cables","Cubo Cargador USB-C 20W","Blanco",10,["IMG_9124.jpeg","IMG_9125.jpeg","IMG_9126.jpeg"]]
+].map(([id,categoria,modelo,color,precio,fotos])=>({
+  id,categoria,modelo,color,precio,
+  fotos:Array.isArray(fotos)?fotos.filter(Boolean):(fotos?[fotos]:[]),
+  descripcion:`${categoria} para ${modelo}, color ${color}.`
+}));
+
+let cat="Todos",q="",pid=null,qty=1,toastTimer=null;
+const cart={};
+const slideIdx={};
+
+function getFotos(x){return x.fotos&&x.fotos.length?x.fotos:[]}
+function getFotoAct(x){
+  const fs=getFotos(x);
+  if(!fs.length)return"";
+  const idx=((slideIdx[x.id]||0)%fs.length+fs.length)%fs.length;
+  return fs[idx];
+}
+function cambiarFoto(id,dir,ev){
+  if(ev)ev.stopPropagation();
+  const x=P.find(i=>i.id===id);
+  if(!x)return;
+  const fs=getFotos(x);
+  if(fs.length<2)return;
+  slideIdx[id]=((slideIdx[id]||0)+dir+fs.length)%fs.length;
+  if(pid===id)pintarModalFoto(x);
+  const cardBox=document.querySelector(`#card-${id} .imgbox`);
+  if(cardBox)cardBox.innerHTML=galHtml(x,false);
+}
+function irFoto(id,idx,ev){
+  if(ev)ev.stopPropagation();
+  const x=P.find(i=>i.id===id);
+  if(!x)return;
+  slideIdx[id]=idx;
+  if(pid===id)pintarModalFoto(x);
+  const cardBox=document.querySelector(`#card-${id} .imgbox`);
+  if(cardBox)cardBox.innerHTML=galHtml(x,false);
+}
+
+function galHtml(x,enModal){
+  const fs=getFotos(x);
+  if(!fs.length)return`${x.categoria}<br>${x.color}`;
+  const idx=((slideIdx[x.id]||0)%fs.length+fs.length)%fs.length;
+  const src=fs[idx];
+  const controls=fs.length>1?`
+    <button class="nav-arrow prev" type="button" aria-label="Foto anterior" onclick="cambiarFoto(${x.id},-1,event)">‹</button>
+    <button class="nav-arrow next" type="button" aria-label="Foto siguiente" onclick="cambiarFoto(${x.id},1,event)">›</button>
+    <div class="dots-bar" onclick="event.stopPropagation()">
+      ${fs.map((_,i)=>`<button class="dot-i ${i===idx?"act":""}" type="button" aria-label="Foto ${i+1}" onclick="irFoto(${x.id},${i},event)"></button>`).join("")}
+    </div>`:"";
+  return`<img src="${src}" alt="${x.modelo} - ${x.color} (${idx+1}/${fs.length})">${controls}`;
+}
+
+function pintarModalFoto(x){
+  const el=document.getElementById("p-img");
+  const fs=getFotos(x);
+  el.innerHTML=fs.length?galHtml(x,true):"Foto disponible próximamente";
+}
+
+function aplicarLogo(){
+  if(!LOGO_URL)return;
+  const pre=document.getElementById("pre-logo");
+  const top=document.getElementById("top-logo");
+  const imgPre=new Image();
+  imgPre.src=LOGO_URL;
+  imgPre.alt="Valen Studio";
+  imgPre.onload=()=>{pre.innerHTML="";pre.appendChild(imgPre)};
+  const imgTop=new Image();
+  imgTop.src=LOGO_URL;
+  imgTop.alt="Valen Studio";
+  imgTop.onload=()=>{top.innerHTML="";top.appendChild(imgTop)};
+}
+
+function carga(){
+  let n=0;
+  const t=setInterval(()=>{
+    n+=5;
+    if(n>=100){n=100;fill.style.width="100%";pct.textContent="100%";clearInterval(t);setTimeout(()=>pre.classList.add("out"),240)}
+    else{fill.style.width=n+"%";pct.textContent=n+"%"}
+  },40);
+}
+
+function ir(){sec.scrollIntoView({behavior:"smooth"})}
+function cerrar(id){document.getElementById(id).classList.remove("open")}
+
+function mostrarAviso(txt){
+  const el=document.getElementById("toast");
+  el.textContent=txt;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1600);
+}
+
+function volarAlCarrito(id){
+  const card=document.getElementById("card-"+id);
+  const target=document.getElementById("top-cart-btn");
+  if(!card||!target)return;
+  const box=card.querySelector(".imgbox")||card;
+  const r1=box.getBoundingClientRect();
+  const r2=target.getBoundingClientRect();
+  const fly=document.createElement("div");
+  fly.className="fly-thumb";
+  fly.style.left=r1.left+"px";
+  fly.style.top=r1.top+"px";
+  fly.style.width=r1.width+"px";
+  fly.style.height=r1.height+"px";
+  const img=box.querySelector("img");
+  fly.innerHTML=img?`<img src="${img.src}">`:box.innerHTML;
+  document.body.appendChild(fly);
+  requestAnimationFrame(()=>{
+    fly.style.left=(r2.left+r2.width/2-18)+"px";
+    fly.style.top=(r2.top+r2.height/2-18)+"px";
+    fly.style.width="36px";
+    fly.style.height="36px";
+    fly.style.opacity=".25";
+    fly.style.borderRadius="50%";
+  });
+  setTimeout(()=>fly.remove(),580);
+}
+
+function ctrlCardHtml(id){
+  const c=cart[id]?cart[id].cantidad:0;
+  if(!c)return`<button class="add" type="button" onclick="event.stopPropagation();add(${id},1)">Agregar</button>`;
+  return`<div class="c-step" onclick="event.stopPropagation()">
+    <button type="button" onclick="chgC(${id},-1)">−</button>
+    <span>${c}</span>
+    <button type="button" onclick="chgC(${id},1)">+</button>
+  </div>`;
+}
+
+function render(){
+  const list=P.filter(x=>(cat==="Todos"||x.categoria===cat)&&(!q||`${x.modelo} ${x.color} ${x.categoria}`.toLowerCase().includes(q)));
+  grid.innerHTML=list.map(x=>`
+    <article class="card" id="card-${x.id}" onclick="abrirProd(${x.id})">
+      <div class="imgbox">${galHtml(x,false)}</div>
+      <div class="cbody">
+        <div class="cat">${x.categoria}</div>
+        <div class="mod">${x.modelo}</div>
+        <div class="col">${x.color}</div>
+        <div class="pre">$${x.precio.toFixed(2)}</div>
+        <div id="ctrl-${x.id}">${ctrlCardHtml(x.id)}</div>
+      </div>
+    </article>`).join("");
+}
+
+function refrescarControles(){
+  P.forEach(x=>{
+    const el=document.getElementById("ctrl-"+x.id);
+    if(el)el.innerHTML=ctrlCardHtml(x.id);
+  });
+}
+
+function abrirProd(id){
+  const x=P.find(i=>i.id===id); if(!x)return;
+  pid=id; qty=1; document.getElementById("q-val").textContent="1";
+  document.getElementById("p-cat").textContent=x.categoria;
+  document.getElementById("p-mod").textContent=x.modelo;
+  document.getElementById("p-col").textContent="Color: "+x.color;
+  document.getElementById("p-pre").textContent="$"+x.precio.toFixed(2);
+  document.getElementById("p-des").textContent=x.descripcion;
+  pintarModalFoto(x);
+  actEst(); mp.classList.add("open");
+}
+
+function chgQ(d){qty=Math.max(1,qty+d);document.getElementById("q-val").textContent=qty}
+function addSel(){if(pid!==null){add(pid,qty);qty=1;document.getElementById("q-val").textContent="1"}}
+
+function add(id,c){
+  const x=P.find(i=>i.id===id); if(!x)return;
+  cart[id]={producto:x,cantidad:(cart[id]?cart[id].cantidad:0)+c};
+  volarAlCarrito(id);
+  actAll();
+  mostrarAviso("Agregado al carrito ✓");
+}
+
+function chgC(id,d){
+  if(!cart[id])return;
+  const n=cart[id].cantidad+d;
+  if(n<=0)delete cart[id];else cart[id].cantidad=n;
+  actAll();
+}
+
+function actEst(){
+  if(pid===null)return;
+  const c=cart[pid]?cart[pid].cantidad:0;
+  document.getElementById("p-est").textContent=c?`Seleccionados de este artículo: ${c}`:"";
+}
+
+function actAll(){
+  const items=Object.values(cart);
+  const cnt=items.reduce((a,b)=>a+b.cantidad,0);
+  const tot=items.reduce((a,b)=>a+b.cantidad*b.producto.precio,0);
+  document.getElementById("b-tot").textContent="$"+tot.toFixed(2);
+  document.getElementById("c-tot").textContent="$"+tot.toFixed(2);
+  const badge=document.getElementById("top-c");
+  badge.textContent=cnt;
+  badge.classList.toggle("show",cnt>0);
+  document.getElementById("sum-bar").classList.toggle("show",cnt>0);
+  refrescarControles();
+  actEst();
+  document.getElementById("c-list").innerHTML=items.length?items.map(e=>{
+    const f=getFotoAct(e.producto);
+    return`
+    <div class="citem">
+      <div class="c-thumb">${f?`<img src="${f}">`:`${e.producto.categoria.split(" ")[0]}<br>${e.producto.color.split(" ")[0]}`}</div>
+      <div class="c-info">
+        <div class="c-top">
+          <div>
+            <strong style="font-size:.94rem;color:#111827">${e.producto.modelo}</strong>
+            <div class="col">${e.producto.categoria} • ${e.producto.color}</div>
+          </div>
+          <strong style="font-size:.98rem;color:#111827">$${(e.cantidad*e.producto.precio).toFixed(2)}</strong>
+        </div>
+        <div class="c-sub">$${e.producto.precio.toFixed(2)} c/u</div>
+        <div class="c-bot">
+          <div class="qty">
+            <button type="button" onclick="chgC(${e.producto.id},-1)">−</button>
+            <span>${e.cantidad}</span>
+            <button type="button" onclick="chgC(${e.producto.id},1)">+</button>
+          </div>
+          <button class="del-link" type="button" onclick="chgC(${e.producto.id},-${e.cantidad})">Eliminar</button>
+        </div>
+      </div>
+    </div>`}).join(""):`<div class="col" style="text-align:center;padding:16px">Tu carrito está vacío.</div>`;
+}
+
+function abrirCart(){actAll();mc.classList.add("open")}
+function vaciar(){Object.keys(cart).forEach(k=>delete cart[k]);actAll()}
+
+function wa(){
+  const items=Object.values(cart);
+  const nom=document.getElementById("c-nom")?document.getElementById("c-nom").value.trim():"";
+  const dir=document.getElementById("c-dir")?document.getElementById("c-dir").value.trim():"";
+  if(!items.length){window.open(`https://wa.me/${WA}?text=${encodeURIComponent("Hola Valen Studio, quiero consultar el catálogo.")}`,"_blank");return}
+  const lines=items.map(e=>`• ${e.cantidad}x ${e.producto.categoria} — ${e.producto.modelo} (${e.producto.color}) = $${(e.cantidad*e.producto.precio).toFixed(2)}`);
+  const tot=items.reduce((a,b)=>a+b.cantidad*b.producto.precio,0);
+  let msg=`Hola Valen Studio, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: $${tot.toFixed(2)}`;
+  if(nom)msg+=`\nNombre: ${nom}`;
+  if(dir)msg+=`\nEntrega / Comentarios: ${dir}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+fils.onclick=e=>{const b=e.target.closest(".fbtn");if(!b)return;fils.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");cat=b.dataset.c;render()};
+bus.oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+
+let touchStartX=0,touchStartId=null,touchInModal=false;
+document.addEventListener("touchstart",e=>{
+  const box=e.target.closest(".imgbox");
+  if(!box)return;
+  touchStartX=e.changedTouches[0].clientX;
+  touchInModal=Boolean(e.target.closest("#mp"));
+  if(touchInModal){
+    touchStartId=pid;
+  }else{
+    const card=e.target.closest(".card");
+    touchStartId=card?Number(card.id.replace("card-","")):null;
+  }
+},{passive:true});
+
+document.addEventListener("touchend",e=>{
+  if(!touchStartId)return;
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>35){
+    cambiarFoto(touchStartId,dx<0?1:-1,e);
+  }
+  touchStartId=null;
+  touchInModal=false;
+},{passive:true});
+
+aplicarLogo();carga();render();actAll();
+</script>
 </body>
 </html>
